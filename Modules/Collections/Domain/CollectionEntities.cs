@@ -131,6 +131,8 @@ public sealed class CollectionItem : ITreeNode
         FolderId = parentFolderId;
         Position = position;
     }
+
+    public void MoveToCollection(Guid collectionId) => CollectionId = collectionId;
 }
 
 public static class CollectionErrors

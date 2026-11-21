@@ -151,6 +151,34 @@ public sealed class CollectionTree(Guid collectionId, Guid workspaceId, List<Fol
         return Result.Success();
     }
 
+    /// <summary>Detaches a request from this tree without deleting it, so another tree can adopt the same entity.</summary>
+    public CollectionItem? ReleaseRequest(Guid savedRequestId)
+    {
+        var item = items.SingleOrDefault(candidate => candidate.SavedRequestId == savedRequestId);
+        if (item is null)
+        {
+            return null;
+        }
+
+        items.Remove(item);
+        Recompact(item.FolderId);
+        return item;
+    }
+
+    public Result AdoptRequest(CollectionItem item, Guid? folderId, int? position)
+    {
+        if (folderId is not null && Find(folderId) is null)
+        {
+            return CollectionErrors.FolderNotFound;
+        }
+
+        item.MoveToCollection(CollectionId);
+        item.Reposition(folderId, int.MaxValue);
+        items.Add(item);
+        Insert(item, folderId, position);
+        return Result.Success();
+    }
+
     public bool RemoveRequest(Guid savedRequestId)
     {
         var item = items.SingleOrDefault(candidate => candidate.SavedRequestId == savedRequestId);

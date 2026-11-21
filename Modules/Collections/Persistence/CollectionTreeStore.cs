@@ -14,9 +14,13 @@ namespace RelayFox.Api.Modules.Collections.Persistence;
 public sealed class TreeSession(RelayFoxDbContext db, IDbContextTransaction transaction, IReadOnlyDictionary<Guid, (Collection Collection, CollectionTree Tree)> trees)
     : IAsyncDisposable
 {
+    private readonly HashSet<Guid> _deleted = [];
+
     public Collection Collection(Guid id) => trees[id].Collection;
 
     public CollectionTree Tree(Guid id) => trees[id].Tree;
+
+    public void DeleteCollection(Guid id) => _deleted.Add(id);
 
     public async Task CommitAsync(TimeProvider timeProvider, CancellationToken cancellationToken)
     {
@@ -26,7 +30,14 @@ public sealed class TreeSession(RelayFoxDbContext db, IDbContextTransaction tran
             db.AddRange(tree.AddedItems);
             db.RemoveRange(tree.RemovedItems);
             db.RemoveRange(tree.RemovedFolders);
-            collection.Touch(timeProvider);
+            if (_deleted.Contains(collection.Id))
+            {
+                db.Remove(collection);
+            }
+            else
+            {
+                collection.Touch(timeProvider);
+            }
         }
 
         await db.SaveChangesAsync(cancellationToken);

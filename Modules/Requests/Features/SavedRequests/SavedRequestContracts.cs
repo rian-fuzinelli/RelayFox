@@ -49,7 +49,7 @@ public sealed record SavedRequestResponse(
     bool FollowRedirects,
     int? TimeoutMs);
 
-public sealed record SavedRequestSummary(Guid Id, string Name, string Method, string Url, DateTimeOffset UpdatedAt);
+public sealed record SavedRequestSummary(Guid Id, string Name, string Method, string Url, DateTimeOffset UpdatedAt, Guid? CollectionId, Guid? FolderId);
 
 public sealed record SavedRequestList(IReadOnlyList<SavedRequestSummary> Items);
 

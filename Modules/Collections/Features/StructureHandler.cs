@@ -66,13 +66,10 @@ public sealed class StructureHandler(
         }
 
         await using var session = opened.Value;
-        if (current is { } previous && previous != body.CollectionId)
-        {
-            session.Tree(previous).RemoveRequest(savedRequestId);
-        }
-
         var target = session.Tree(body.CollectionId);
-        var placed = target.PlaceRequest(savedRequestId, body.FolderId, body.Position);
+        var placed = current is { } previous && previous != body.CollectionId
+            ? target.AdoptRequest(session.Tree(previous).ReleaseRequest(savedRequestId)!, body.FolderId, body.Position)
+            : target.PlaceRequest(savedRequestId, body.FolderId, body.Position);
         if (placed.IsFailure)
         {
             return placed.Error;

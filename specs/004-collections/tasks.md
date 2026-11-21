@@ -47,10 +47,10 @@ As fases seguem a estrutura obrigatória da skill, adaptada (fase da skill → e
 - [x] T024 [US2] Testes: precedência nas 3 combinações (SC-003); requisição solta e execução avulsa ignoram a collection; segredo da collection mascarado (API e histórico); o histórico mantém o nome da collection depois de renomear — `tests/RelayFox.IntegrationTests/Collections/CollectionVariablesTests.cs`.
 
 ## Fase 8 — Exclusões e integração com a spec 002 (substitui SignalR: não se aplica)
-- [ ] T025 [US4] Criar as slices DeleteCollection e DeleteFolder (`?deleteRequests`, subárvore, recompactar, apagar as variáveis da collection) — `Modules/Collections/Features/`.
-- [ ] T026 [US4] Publicar `SavedRequestDeleted` no DeleteSavedRequest e no `DeleteManyAsync`; criar o `SavedRequestDeletedHandler` (remove a membership e recompacta) — `Modules/Requests/Features/SavedRequests/`, `Modules/Collections/SavedRequestDeletedHandler.cs`.
-- [ ] T027 [US1] Mostrar `collectionId`/`folderId` no ListSavedRequests e aceitar `?unassigned=true` (via `ListPlacementsAsync`) — `Modules/Requests/Features/SavedRequests/QuerySavedRequests.cs`.
-- [ ] T028 [US4] Testes: a exclusão padrão desvincula e as requisições continuam existindo (SC-004); `deleteRequests=true` exclui; histórico intacto; excluir uma requisição salva remove a membership; `unassigned=true` — `tests/RelayFox.IntegrationTests/Collections/DeletionTests.cs`.
+- [x] T025 [US4] Criar as slices DeleteCollection e DeleteFolder (`?deleteRequests`, subárvore, recompactar, apagar as variáveis da collection) — `Modules/Collections/Features/`.
+- [x] T026 [US4] Publicar `SavedRequestDeleted` no DeleteSavedRequest e no `DeleteManyAsync`; criar o `SavedRequestDeletedHandler` (remove a membership e recompacta) — `Modules/Requests/Features/SavedRequests/`, `Modules/Collections/SavedRequestDeletedHandler.cs`.
+- [x] T027 [US1] Mostrar `collectionId`/`folderId` no ListSavedRequests e aceitar `?unassigned=true` (via `ListPlacementsAsync`) — `Modules/Requests/Features/SavedRequests/QuerySavedRequests.cs`.
+- [x] T028 [US4] Testes: a exclusão padrão desvincula e as requisições continuam existindo (SC-004); `deleteRequests=true` exclui; histórico intacto; excluir uma requisição salva remove a membership; `unassigned=true` — `tests/RelayFox.IntegrationTests/Collections/DeletionTests.cs`.
 
 ## Fase 9 — Testes finais e polish
 - [ ] T029 Teste ponta a ponta: collection → variáveis → pastas → mover requisições → árvore → executar com environment → excluir a pasta (desvincula) → histórico com o nome da collection — `tests/RelayFox.IntegrationTests/Collections/CollectionsEndToEndTests.cs`.

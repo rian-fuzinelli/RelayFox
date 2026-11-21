@@ -249,4 +249,27 @@ public sealed class CollectionTreeTests
         Assert.True(_tree.RenameFolder(a.Id, "A").IsSuccess);
         Assert.Equal("A", a.Name);
     }
+
+    [Fact]
+    public void Released_request_is_adopted_by_another_tree_as_the_same_entity()
+    {
+        var request = Guid.CreateVersion7();
+        var other = Guid.CreateVersion7();
+        _tree.PlaceRequest(other, null, null);
+        _tree.PlaceRequest(request, null, null);
+        var target = new CollectionTree(Guid.CreateVersion7(), WorkspaceId, [], []);
+        var folder = target.AddFolder("f", null, null, Time).Value;
+
+        var released = _tree.ReleaseRequest(request)!;
+        var adopted = target.AdoptRequest(released, folder.Id, null);
+
+        Assert.True(adopted.IsSuccess);
+        Assert.Equal(target.CollectionId, released.CollectionId);
+        Assert.Equal(folder.Id, released.FolderId);
+        Assert.Same(released, Assert.Single(target.Items));
+        Assert.Empty(_tree.RemovedItems);
+        Assert.Empty(target.AddedItems);
+        Assert.Equal([other.ToString()], Names());
+        Assert.Equal(0, _tree.Items.Single().Position);
+    }
 }
