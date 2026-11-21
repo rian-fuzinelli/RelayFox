@@ -45,7 +45,8 @@ public sealed partial class RequestRunner(
                     execution.Outcome.ToWire(),
                     execution.Response?.StatusCode,
                     execution.DurationMs,
-                    execution.StartedAt),
+                    execution.StartedAt,
+                    execution.EnvironmentName),
                 cancellationToken);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)

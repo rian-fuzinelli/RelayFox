@@ -9,21 +9,21 @@
 As fases seguem a estrutura obrigatória da skill, adaptada (fase da skill → equivalente aqui).
 
 ## Fase 1 — Setup
-- [ ] T001 Adicionar `Microsoft.AspNetCore.DataProtection.EntityFrameworkCore` (10.0.x) ao `Directory.Packages.props` e à API — `Directory.Packages.props`, `RelayFox.API.csproj`.
-- [ ] T002 Fazer `RelayFoxDbContext` implementar `IDataProtectionKeyContext` e registrar `AddDataProtection().SetApplicationName("RelayFox").PersistKeysToDbContext<RelayFoxDbContext>()` — `Shared/Persistence/RelayFoxDbContext.cs`, `Program.cs`.
+- [x] T001 Adicionar `Microsoft.AspNetCore.DataProtection.EntityFrameworkCore` (10.0.x) ao `Directory.Packages.props` e à API — `Directory.Packages.props`, `RelayFox.API.csproj`.
+- [x] T002 Fazer `RelayFoxDbContext` implementar `IDataProtectionKeyContext` e registrar `AddDataProtection().SetApplicationName("RelayFox").PersistKeysToDbContext<RelayFoxDbContext>()` — `Shared/Persistence/RelayFoxDbContext.cs`, `Program.cs`.
 
 ## Fase 2 — Shared
-- [ ] T003 Adicionar `Metadata` opcional a `Error` e mapeá-lo como extensões em `ToProblem()`; testes (o código existente continua igual) — `Shared/Results/Error.cs`, `Shared/Results/ResultExtensions.cs`, `tests/RelayFox.UnitTests/Shared/ResultExtensionsTests.cs`.
-- [ ] T004 Criar `PlaceholderTemplate` (parse com cache; `Render(lookup)` → `Real`, `Masked`, `Used`, `Missing`; escape `\{{`; uma passada) e testes TDD com ~25 casos — `Shared/Templating/PlaceholderTemplate.cs`, `tests/RelayFox.UnitTests/Shared/PlaceholderTemplateTests.cs`.
-- [ ] T005 [P] Teste de performance do template (SC-002): 50 placeholders, 500 variáveis, p95 < 5 ms em 200 renderizações — `tests/RelayFox.UnitTests/Shared/PlaceholderTemplatePerformanceTests.cs`.
+- [x] T003 Adicionar `Metadata` opcional a `Error` e mapeá-lo como extensões em `ToProblem()`; testes (o código existente continua igual) — `Shared/Results/Error.cs`, `Shared/Results/ResultExtensions.cs`, `tests/RelayFox.UnitTests/Shared/ResultExtensionsTests.cs`.
+- [x] T004 Criar `PlaceholderTemplate` (parse com cache; `Render(lookup)` → `Real`, `Masked`, `Used`, `Missing`; escape `\{{`; uma passada) e testes TDD com ~25 casos — `Shared/Templating/PlaceholderTemplate.cs`, `tests/RelayFox.UnitTests/Shared/PlaceholderTemplateTests.cs`.
+- [x] T005 [P] Teste de performance do template (SC-002): 50 placeholders, 500 variáveis, p95 < 5 ms em 200 renderizações — `tests/RelayFox.UnitTests/Shared/PlaceholderTemplatePerformanceTests.cs`.
 
 ## Fase 3 — Domínio
-- [ ] T006 [P] [US2] Criar `Variable`, `VariableSetKind`, `VariableSet` (`CreateGlobal`, `CreateEnvironment`, `Rename`, `ReplaceVariables(incoming, protect)` com a regra "secret + value null mantém o anterior") e `EnvironmentErrors`; testes — `Modules/Environments/Domain/`, `tests/RelayFox.UnitTests/Environments/VariableSetTests.cs`.
-- [ ] T007 [P] [US2] Criar `SecretProtector` (Protect/TryUnprotect via `IDataProtectionProvider`, purpose versionado); teste com `EphemeralDataProtectionProvider` — `Modules/Environments/Security/SecretProtector.cs`, `tests/RelayFox.UnitTests/Environments/SecretProtectorTests.cs`.
-- [ ] T008 [US1] Criar o contrato `IVariableScopeProvider`, `VariableScope` e `ScopedVariable` — `Modules/Environments/Contracts/`.
-- [ ] T009 [US1] Adicionar `HttpRequestSpec.BodyEncoding`; propagar em `RequestDefinition.ToSpec()`, `SavedRequestMapper` e builders de teste — `Modules/Requests/Domain/HttpRequestSpec.cs`, `Modules/Requests/Features/**`, `tests/**`.
-- [ ] T010 [US1] Criar `RequestTemplateResolver` (aplica o template a URL, headers, query e body texto; devolve `ResolvedRequest(Real, Masked, Used, Missing)`) e testes — `Modules/Requests/Templating/RequestTemplateResolver.cs`, `tests/RelayFox.UnitTests/Requests/RequestTemplateResolverTests.cs`.
-- [ ] T011 [US1] Adicionar `EnvironmentName` e `Template` a `RequestExecution` (o input passa a carregar a spec real, a mascarada e o template) e ao `RequestExecuted`; ajustar testes — `Modules/Requests/Domain/RequestExecution.cs`, `Modules/Requests/Contracts/RequestExecuted.cs`.
+- [x] T006 [P] [US2] Criar `Variable`, `VariableSetKind`, `VariableSet` (`CreateGlobal`, `CreateEnvironment`, `Rename`, `ReplaceVariables(incoming, protect)` com a regra "secret + value null mantém o anterior") e `EnvironmentErrors`; testes — `Modules/Environments/Domain/`, `tests/RelayFox.UnitTests/Environments/VariableSetTests.cs`.
+- [x] T007 [P] [US2] Criar `SecretProtector` (Protect/TryUnprotect via `IDataProtectionProvider`, purpose versionado); teste com `EphemeralDataProtectionProvider` — `Modules/Environments/Security/SecretProtector.cs`, `tests/RelayFox.UnitTests/Environments/SecretProtectorTests.cs`.
+- [x] T008 [US1] Criar o contrato `IVariableScopeProvider`, `VariableScope` e `ScopedVariable` — `Modules/Environments/Contracts/`.
+- [x] T009 [US1] Adicionar `HttpRequestSpec.BodyEncoding`; propagar em `RequestDefinition.ToSpec()`, `SavedRequestMapper` e builders de teste — `Modules/Requests/Domain/HttpRequestSpec.cs`, `Modules/Requests/Features/**`, `tests/**`.
+- [x] T010 [US1] Criar `RequestTemplateResolver` (aplica o template a URL, headers, query e body texto; devolve `ResolvedRequest(Real, Masked, Used, Missing)`) e testes — `Modules/Requests/Templating/RequestTemplateResolver.cs`, `tests/RelayFox.UnitTests/Requests/RequestTemplateResolverTests.cs`.
+- [x] T011 [US1] Adicionar `EnvironmentName` e `Template` a `RequestExecution` (o input passa a carregar a spec real, a mascarada e o template) e ao `RequestExecuted`; ajustar testes — `Modules/Requests/Domain/RequestExecution.cs`, `Modules/Requests/Contracts/RequestExecuted.cs`.
 
 ## Fase 4 — EF Core e Migrations
 - [ ] T012 [US2] Criar `VariableSetConfiguration` (schema `environments`, variables em jsonb, kind como string, índices únicos parciais) — `Modules/Environments/Persistence/VariableSetConfiguration.cs`.

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using RelayFox.Api.Modules.Requests;
 using RelayFox.Api.Modules.Webhooks;
@@ -16,6 +17,9 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IIntegrationEventPublisher, InProcessEventPublisher>();
 builder.Services.AddPersistence();
+builder.Services.AddDataProtection()
+    .SetApplicationName("RelayFox")
+    .PersistKeysToDbContext<RelayFoxDbContext>();
 builder.Services.AddWebhooksModule(builder.Configuration);
 builder.Services.AddWorkspacesModule();
 builder.Services.AddRequestsModule();

@@ -23,6 +23,25 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Microsoft.AspNetCore.DataProtection.EntityFrameworkCore.DataProtectionKey", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("FriendlyName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Xml")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("data_protection_keys", (string)null);
+                });
+
             modelBuilder.Entity("RelayFox.Api.Modules.Requests.Domain.RequestExecution", b =>
                 {
                     b.Property<Guid>("Id")
@@ -30,6 +49,10 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
 
                     b.Property<long>("DurationMs")
                         .HasColumnType("bigint");
+
+                    b.Property<string>("EnvironmentName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<string>("ErrorMessage")
                         .HasMaxLength(1024)
@@ -60,6 +83,13 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                             b1.Property<byte[]>("Body")
                                 .IsRequired()
                                 .HasColumnType("bytea");
+
+                            b1.Property<string>("BodyEncoding")
+                                .IsRequired()
+                                .ValueGeneratedOnAdd()
+                                .HasMaxLength(8)
+                                .HasColumnType("character varying(8)")
+                                .HasDefaultValue("text");
 
                             b1.Property<string>("ContentType")
                                 .HasMaxLength(256)
@@ -132,6 +162,46 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                                 .HasColumnType("boolean");
                         });
 
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Template", "RelayFox.Api.Modules.Requests.Domain.RequestExecution.Template#HttpRequestSpec", b1 =>
+                        {
+                            b1.Property<byte[]>("Body")
+                                .IsRequired()
+                                .HasColumnType("bytea");
+
+                            b1.Property<string>("BodyEncoding")
+                                .IsRequired()
+                                .HasMaxLength(8)
+                                .HasColumnType("character varying(8)");
+
+                            b1.Property<string>("ContentType")
+                                .HasMaxLength(256)
+                                .HasColumnType("character varying(256)");
+
+                            b1.Property<bool>("FollowRedirects")
+                                .HasColumnType("boolean");
+
+                            b1.Property<string>("Headers")
+                                .IsRequired()
+                                .HasColumnType("jsonb");
+
+                            b1.Property<string>("Method")
+                                .IsRequired()
+                                .HasMaxLength(16)
+                                .HasColumnType("character varying(16)");
+
+                            b1.Property<string>("Query")
+                                .IsRequired()
+                                .HasColumnType("jsonb");
+
+                            b1.Property<int?>("TimeoutMs")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("Url")
+                                .IsRequired()
+                                .HasMaxLength(4096)
+                                .HasColumnType("character varying(4096)");
+                        });
+
                     b.HasKey("Id");
 
                     b.HasIndex("WorkspaceId", "StartedAt", "Id")
@@ -166,6 +236,13 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                             b1.Property<byte[]>("Body")
                                 .IsRequired()
                                 .HasColumnType("bytea");
+
+                            b1.Property<string>("BodyEncoding")
+                                .IsRequired()
+                                .ValueGeneratedOnAdd()
+                                .HasMaxLength(8)
+                                .HasColumnType("character varying(8)")
+                                .HasDefaultValue("text");
 
                             b1.Property<string>("ContentType")
                                 .HasMaxLength(256)

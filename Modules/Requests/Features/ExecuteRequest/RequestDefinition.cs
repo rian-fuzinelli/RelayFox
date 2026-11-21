@@ -17,8 +17,8 @@ public sealed record RequestDefinition(
     bool? FollowRedirects,
     int? TimeoutMs)
 {
-    public const string TextEncoding = "text";
-    public const string Base64Encoding = "base64";
+    public const string TextEncoding = HttpRequestSpec.TextEncoding;
+    public const string Base64Encoding = HttpRequestSpec.Base64Encoding;
 
     public HttpRequestSpec ToSpec() => new(
         Method.ToUpperInvariant(),
@@ -28,7 +28,8 @@ public sealed record RequestDefinition(
         DecodeBody(),
         ContentType,
         FollowRedirects ?? true,
-        TimeoutMs);
+        TimeoutMs,
+        BodyEncoding == Base64Encoding ? Base64Encoding : TextEncoding);
 
     internal byte[] DecodeBody() => Body is null
         ? []
