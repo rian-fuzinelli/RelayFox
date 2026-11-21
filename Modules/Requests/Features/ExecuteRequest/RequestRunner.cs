@@ -66,7 +66,9 @@ public sealed partial class RequestRunner(
             resolved.Masked,
             timeProvider.GetUtcNow(),
             resolved.HadPlaceholders ? template : null,
-            prepared.Value.EnvironmentName);
+            prepared.Value.EnvironmentName,
+            placement?.CollectionId,
+            placement?.CollectionName);
         var result = await executor.ExecuteAsync(resolved.Real, cancellationToken);
 
         var redactor = new ExecutionRedactor(resolved);
@@ -97,7 +99,8 @@ public sealed partial class RequestRunner(
                     execution.Response?.StatusCode,
                     execution.DurationMs,
                     execution.StartedAt,
-                    execution.EnvironmentName),
+                    execution.EnvironmentName,
+                    execution.CollectionId),
                 cancellationToken);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using RelayFox.Api.Modules.Environments.Contracts;
 using RelayFox.Api.Modules.Environments.Domain;
 using RelayFox.Api.Modules.Environments.Security;
 using RelayFox.Api.Modules.Workspaces.Contracts;

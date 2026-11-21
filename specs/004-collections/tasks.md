@@ -41,10 +41,10 @@ As fases seguem a estrutura obrigatória da skill, adaptada (fase da skill → e
 - [x] T020 [P] Teste de performance SC-001: 500 requisições e 100 pastas, p95 da árvore abaixo de 200 ms — `tests/RelayFox.IntegrationTests/Collections/TreePerformanceTests.cs`.
 
 ## Fase 7 — Variáveis e execução (equivale à "consulta")
-- [ ] T021 [US2] Implementar o `CollectionVariables` (Environments) e as slices GET/PUT `/collections/{id}/variables` — `Modules/Environments/CollectionVariables.cs`, `Modules/Collections/Features/Variables/`.
-- [ ] T022 [US2] Fazer o `VariableScopeProvider` mesclar as 3 camadas (globais → collection → environment) — `Modules/Environments/VariableScopeProvider.cs`.
-- [ ] T023 [US2] Implementar o `ICollectionPlacement` (Collections) e usá-lo no ExecuteSaved e no PreviewSaved; gravar `CollectionId`/`CollectionName`; `RequestExecuted.CollectionId` — `Modules/Collections/CollectionPlacement.cs`, `Modules/Requests/Features/**`.
-- [ ] T024 [US2] Testes: precedência nas 3 combinações (SC-003); requisição solta e execução avulsa ignoram a collection; segredo da collection mascarado (API e histórico); o histórico mantém o nome da collection depois de renomear — `tests/RelayFox.IntegrationTests/Collections/CollectionVariablesTests.cs`.
+- [x] T021 [US2] Implementar o `CollectionVariables` (Environments) e as slices GET/PUT `/collections/{id}/variables` — `Modules/Environments/CollectionVariables.cs`, `Modules/Collections/Features/Variables/`.
+- [x] T022 [US2] Fazer o `VariableScopeProvider` mesclar as 3 camadas (globais → collection → environment) — `Modules/Environments/VariableScopeProvider.cs`.
+- [x] T023 [US2] Implementar o `ICollectionPlacement` (Collections) e usá-lo no ExecuteSaved e no PreviewSaved; gravar `CollectionId`/`CollectionName`; `RequestExecuted.CollectionId` — `Modules/Collections/CollectionPlacement.cs`, `Modules/Requests/Features/**`.
+- [x] T024 [US2] Testes: precedência nas 3 combinações (SC-003); requisição solta e execução avulsa ignoram a collection; segredo da collection mascarado (API e histórico); o histórico mantém o nome da collection depois de renomear — `tests/RelayFox.IntegrationTests/Collections/CollectionVariablesTests.cs`.
 
 ## Fase 8 — Exclusões e integração com a spec 002 (substitui SignalR: não se aplica)
 - [ ] T025 [US4] Criar as slices DeleteCollection e DeleteFolder (`?deleteRequests`, subárvore, recompactar, apagar as variáveis da collection) — `Modules/Collections/Features/`.

@@ -1,3 +1,4 @@
+using RelayFox.Api.Modules.Collections.Contracts;
 using RelayFox.Api.Modules.Collections.Features;
 using RelayFox.Api.Modules.Collections.Persistence;
 
@@ -11,6 +12,7 @@ public static class CollectionsModule
         services.AddScoped<CollectionsHandler>();
         services.AddScoped<StructureHandler>();
         services.AddScoped<GetTreeHandler>();
+        services.AddScoped<ICollectionPlacement, CollectionPlacement>();
         return services;
     }
 

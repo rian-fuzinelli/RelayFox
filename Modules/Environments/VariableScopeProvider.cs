@@ -25,8 +25,15 @@ internal sealed class VariableScopeProvider(RelayFoxDbContext db, SecretProtecto
             }
         }
 
+        VariableSet? collection = null;
+        if (collectionId is not null)
+        {
+            collection = await sets.SingleOrDefaultAsync(s => s.Kind == VariableSetKind.Collection && s.OwnerId == collectionId, cancellationToken);
+        }
+
         var merged = new Dictionary<string, ScopedVariable>(StringComparer.OrdinalIgnoreCase);
-        foreach (var variable in (global?.Variables ?? []).Concat(environment?.Variables ?? []))
+        var layers = (global?.Variables ?? []).Concat(collection?.Variables ?? []).Concat(environment?.Variables ?? []);
+        foreach (var variable in layers)
         {
             var resolved = Reveal(variable);
             if (resolved.IsFailure)

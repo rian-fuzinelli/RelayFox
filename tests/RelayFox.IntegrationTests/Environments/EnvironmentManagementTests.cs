@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using RelayFox.Api.Modules.Environments.Contracts;
 using RelayFox.Api.Modules.Environments.Features;
 using RelayFox.IntegrationTests.Infrastructure;
 

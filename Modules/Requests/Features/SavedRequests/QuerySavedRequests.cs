@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using RelayFox.Api.Modules.Collections.Contracts;
 using RelayFox.Api.Modules.Requests.Domain;
 using RelayFox.Api.Modules.Requests.Features.ExecuteRequest;
 using RelayFox.Api.Modules.Workspaces.Contracts;
@@ -54,7 +55,7 @@ public sealed class DeleteSavedRequestHandler(SavedRequestStore store, RelayFoxD
     }
 }
 
-public sealed class ExecuteSavedRequestHandler(SavedRequestStore store, RequestRunner runner)
+public sealed class ExecuteSavedRequestHandler(SavedRequestStore store, RequestRunner runner, ICollectionPlacement placements)
 {
     public async Task<Result<ExecutionDetailResponse>> HandleAsync(string token, Guid id, string? environment, CancellationToken cancellationToken)
     {
@@ -64,7 +65,8 @@ public sealed class ExecuteSavedRequestHandler(SavedRequestStore store, RequestR
             return owned.Error;
         }
 
-        var execution = await runner.RunAsync(owned.Value.Workspace, owned.Value.SavedRequest.Spec, owned.Value.SavedRequest.Id, environment, placement: null, cancellationToken);
+        var execution = await runner.RunAsync(owned.Value.Workspace, owned.Value.SavedRequest.Spec, owned.Value.SavedRequest.Id, environment,
+            await placements.GetPlacementAsync(owned.Value.SavedRequest.Id, cancellationToken), cancellationToken);
         return execution.IsFailure ? execution.Error : execution.Value.ToDetail();
     }
 }

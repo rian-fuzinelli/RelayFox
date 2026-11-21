@@ -12,6 +12,7 @@ public static class EnvironmentsModule
         services.AddScoped<GlobalsHandler>();
         services.AddScoped<EnvironmentsHandler>();
         services.AddScoped<IVariableScopeProvider, VariableScopeProvider>();
+        services.AddScoped<ICollectionVariables, CollectionVariables>();
         return services;
     }
 

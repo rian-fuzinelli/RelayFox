@@ -1,3 +1,4 @@
+using RelayFox.Api.Modules.Environments.Contracts;
 using RelayFox.Api.Shared.Results;
 using RelayFox.Api.Shared.Validation;
 
@@ -26,6 +27,24 @@ internal static class CollectionEndpoints
                 (await handler.RenameAsync(token, id, body, ct)).Match(c => TypedResults.Ok(c)))
             .WithName("RenameCollection").WithValidation<CollectionBody>()
             .Produces<CollectionResponse>().ProducesProblem(StatusCodes.Status409Conflict);
+
+        collections.MapGet("/{id:guid}/variables", async (string token, Guid id, CollectionsHandler handler, ICollectionVariables variables, CancellationToken ct) =>
+            {
+                var collection = await handler.FindAsync(token, id, ct);
+                return collection.IsFailure
+                    ? collection.Error.ToProblem()
+                    : TypedResults.Ok(await variables.GetAsync(collection.Value.WorkspaceId, id, ct));
+            })
+            .WithName("GetCollectionVariables").Produces<VariablesResponse>();
+
+        collections.MapPut("/{id:guid}/variables", async (string token, Guid id, ReplaceVariablesBody body, CollectionsHandler handler, ICollectionVariables variables, CancellationToken ct) =>
+            {
+                var collection = await handler.FindAsync(token, id, ct);
+                return collection.IsFailure
+                    ? collection.Error.ToProblem()
+                    : (await variables.ReplaceAsync(collection.Value.WorkspaceId, id, body, ct)).Match(v => TypedResults.Ok(v));
+            })
+            .WithName("ReplaceCollectionVariables").WithValidation<ReplaceVariablesBody>().Produces<VariablesResponse>();
 
         var folders = collections.MapGroup("/{id:guid}/folders");
 
