@@ -19,7 +19,11 @@ public sealed class TargetServer : IAsyncLifetime
 
     public Uri BaseAddress { get; private set; } = null!;
 
+    private int _echoHits;
+
     public SemaphoreSlim DelayEntered { get; } = new(0);
+
+    public int EchoHits => Volatile.Read(ref _echoHits);
 
     public string Url(string pathAndQuery) => new Uri(BaseAddress, pathAndQuery).AbsoluteUri;
 
@@ -48,6 +52,7 @@ public sealed class TargetServer : IAsyncLifetime
     {
         app.Map("/echo/{**rest}", async (HttpContext context) =>
         {
+            Interlocked.Increment(ref _echoHits);
             using var buffer = new MemoryStream();
             await context.Request.Body.CopyToAsync(buffer, context.RequestAborted);
             return Results.Json(new EchoResponse(

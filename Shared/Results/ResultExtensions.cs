@@ -7,10 +7,21 @@ public static class ResultExtensions
             statusCode: StatusCodeFor(error.Type),
             title: TitleFor(error.Type),
             detail: error.Description,
-            extensions: new Dictionary<string, object?> { ["code"] = error.Code });
+            extensions: ExtensionsOf(error));
 
     public static IResult Match<TValue>(this Result<TValue> result, Func<TValue, IResult> onSuccess) =>
         result.IsSuccess ? onSuccess(result.Value) : result.Error.ToProblem();
+
+    private static Dictionary<string, object?> ExtensionsOf(Error error)
+    {
+        var extensions = new Dictionary<string, object?> { ["code"] = error.Code };
+        foreach (var (key, value) in error.Metadata ?? new Dictionary<string, object?>())
+        {
+            extensions[key] = value;
+        }
+
+        return extensions;
+    }
 
     private static int StatusCodeFor(ErrorType type) => type switch
     {

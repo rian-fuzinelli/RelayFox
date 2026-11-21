@@ -38,6 +38,8 @@ public sealed record ExecutionDetailResponse(
     long DurationMs,
     string Outcome,
     string? ErrorMessage,
+    string? EnvironmentName,
+    RequestDetail? Template,
     RequestDetail Request,
     ResponseDetail? Response,
     IReadOnlyList<RedirectHop> Redirects);
@@ -62,6 +64,8 @@ internal static class ExecutionDetailMapper
         execution.DurationMs,
         execution.Outcome.ToWire(),
         execution.ErrorMessage,
+        execution.EnvironmentName,
+        execution.Template is null ? null : ToDetail(execution.Template),
         ToDetail(execution.Request),
         execution.Response is null ? null : ToDetail(execution.Response),
         execution.Redirects);

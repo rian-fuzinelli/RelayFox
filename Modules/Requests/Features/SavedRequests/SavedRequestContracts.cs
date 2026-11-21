@@ -4,7 +4,6 @@ using Microsoft.Extensions.Options;
 using RelayFox.Api.Modules.Requests.Domain;
 using RelayFox.Api.Modules.Requests.Features.ExecuteRequest;
 using RelayFox.Api.Modules.Requests.Outbound;
-using RelayFox.Api.Shared.Http;
 
 namespace RelayFox.Api.Modules.Requests.Features.SavedRequests;
 
@@ -59,7 +58,7 @@ internal static class SavedRequestMapper
     public static SavedRequestResponse ToResponse(this SavedRequest saved)
     {
         var spec = saved.Spec;
-        var isText = BodyFormatDetector.Detect(spec.ContentType, spec.Body) is not BodyFormat.Binary;
+        var isText = spec.HasTextBody;
         return new SavedRequestResponse(
             saved.Id,
             saved.Name,
@@ -70,7 +69,7 @@ internal static class SavedRequestMapper
             spec.Headers,
             spec.Query,
             spec.Body.Length == 0 ? null : isText ? Encoding.UTF8.GetString(spec.Body) : Convert.ToBase64String(spec.Body),
-            isText ? RequestDefinition.TextEncoding : RequestDefinition.Base64Encoding,
+            spec.BodyEncoding,
             spec.ContentType,
             spec.FollowRedirects,
             spec.TimeoutMs);

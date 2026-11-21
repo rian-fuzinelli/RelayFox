@@ -78,4 +78,24 @@ public sealed class RequestDefinitionValidatorTests
     {
         Assert.False(_validator.Validate(Definition(timeoutMs: timeoutMs)).IsValid);
     }
+
+    [Theory]
+    [InlineData("{{baseUrl}}/orders")]
+    [InlineData("https://{{host}}/x")]
+    public void Templated_url_is_accepted(string url)
+    {
+        Assert.True(_validator.Validate(Definition(url: url)).IsValid);
+    }
+
+    [Fact]
+    public void Templated_header_name_is_accepted()
+    {
+        Assert.True(_validator.Validate(Definition(headers: new() { ["{{headerName}}"] = ["x"] })).IsValid);
+    }
+
+    [Fact]
+    public void Invalid_brace_text_that_is_not_a_placeholder_is_still_rejected()
+    {
+        Assert.False(_validator.Validate(Definition(url: "{{not valid}}/x")).IsValid);
+    }
 }

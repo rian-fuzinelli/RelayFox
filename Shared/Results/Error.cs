@@ -1,6 +1,6 @@
 namespace RelayFox.Api.Shared.Results;
 
-public sealed record Error(string Code, string Description, ErrorType Type)
+public sealed record Error(string Code, string Description, ErrorType Type, IReadOnlyDictionary<string, object?>? Metadata = null)
 {
     public static readonly Error None = new(string.Empty, string.Empty, ErrorType.Failure);
 
@@ -15,4 +15,7 @@ public sealed record Error(string Code, string Description, ErrorType Type)
     public static Error Gone(string code, string description) => new(code, description, ErrorType.Gone);
 
     public static Error PayloadTooLarge(string code, string description) => new(code, description, ErrorType.PayloadTooLarge);
+
+    public Error WithMetadata(string key, object? value) =>
+        this with { Metadata = new Dictionary<string, object?>(Metadata ?? new Dictionary<string, object?>()) { [key] = value } };
 }

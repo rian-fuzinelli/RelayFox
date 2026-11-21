@@ -1,6 +1,12 @@
 namespace RelayFox.Api.Modules.Requests.Domain;
 
-public sealed record ExecutionInput(Guid WorkspaceId, Guid? SavedRequestId, HttpRequestSpec Request, DateTimeOffset StartedAt);
+public sealed record ExecutionInput(
+    Guid WorkspaceId,
+    Guid? SavedRequestId,
+    HttpRequestSpec Request,
+    DateTimeOffset StartedAt,
+    HttpRequestSpec? Template = null,
+    string? EnvironmentName = null);
 
 public sealed class RequestExecution
 {
@@ -16,6 +22,10 @@ public sealed class RequestExecution
     public Guid? SavedRequestId { get; private set; }
 
     public HttpRequestSpec Request { get; private set; }
+
+    public HttpRequestSpec? Template { get; private set; }
+
+    public string? EnvironmentName { get; private set; }
 
     public ExecutionOutcome Outcome { get; private set; }
 
@@ -57,6 +67,8 @@ public sealed class RequestExecution
             WorkspaceId = input.WorkspaceId,
             SavedRequestId = input.SavedRequestId,
             Request = input.Request.WithHeaders(masker.Mask(input.Request.Headers)),
+            Template = input.Template is null ? null : input.Template.WithHeaders(masker.Mask(input.Template.Headers)),
+            EnvironmentName = input.EnvironmentName,
             Outcome = outcome,
             ErrorMessage = errorMessage,
             Response = response,
