@@ -23,6 +23,10 @@ public sealed class CollectionTree(Guid collectionId, Guid workspaceId, List<Fol
 
     public List<CollectionItem> AddedItems { get; } = [];
 
+    public List<Folder> RemovedFolders { get; } = [];
+
+    public List<CollectionItem> RemovedItems { get; } = [];
+
     public IReadOnlyList<ITreeNode> Children(Guid? parentFolderId) =>
         [.. folders.Cast<ITreeNode>().Concat(items).Where(node => node.ParentFolderId == parentFolderId).OrderBy(node => node.Position)];
 
@@ -156,6 +160,7 @@ public sealed class CollectionTree(Guid collectionId, Guid workspaceId, List<Fol
         }
 
         items.Remove(item);
+        Track(item);
         Recompact(item.FolderId);
         return true;
     }
@@ -174,9 +179,27 @@ public sealed class CollectionTree(Guid collectionId, Guid workspaceId, List<Fol
 
         folders.RemoveAll(candidate => subtreeIds.Contains(candidate.Id));
         items.RemoveAll(subtreeItems.Contains);
+        subtreeFolders.ForEach(Track);
+        subtreeItems.ForEach(Track);
         Recompact(folder.ParentFolderId);
 
         return new RemovedSubtree(subtreeFolders, subtreeItems);
+    }
+
+    private void Track(CollectionItem item)
+    {
+        if (!AddedItems.Remove(item))
+        {
+            RemovedItems.Add(item);
+        }
+    }
+
+    private void Track(Folder folder)
+    {
+        if (!AddedFolders.Remove(folder))
+        {
+            RemovedFolders.Add(folder);
+        }
     }
 
     private void Insert(ITreeNode node, Guid? parentFolderId, int? position)

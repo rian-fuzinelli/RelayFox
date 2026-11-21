@@ -27,12 +27,12 @@ As fases seguem a estrutura obrigatória da skill, adaptada (fase da skill → e
 - [x] T010 Teste de persistência: round-trip da árvore, unicidade de nome entre irmãs na raiz (o `NULLS NOT DISTINCT` funciona), uma requisição em no máximo uma collection (PK) — `tests/RelayFox.IntegrationTests/Collections/PersistenceTests.cs`.
 
 ## Fase 5 — Collections, pastas e placement (equivale à "criação")
-- [ ] T011 [US1] Criar o `CollectionLock` (transação + `SELECT … FOR UPDATE`) e o `CollectionTreeStore` (carrega e salva o `CollectionTree`) — `Modules/Collections/CollectionLock.cs`, `Modules/Collections/Persistence/CollectionTreeStore.cs`.
-- [ ] T012 [US1] Implementar o `SavedRequestCatalog` (Requests) — `Modules/Requests/SavedRequestCatalog.cs`, `RequestsModule.cs`.
-- [ ] T013 [US1] Criar as slices de collection: Create (409, limite de 200), List (contagens), Get, Rename — `Modules/Collections/Features/Collections/`.
-- [ ] T014 [US1] Criar as slices de pasta: Create (profundidade, limite, nome entre irmãs), Rename — `Modules/Collections/Features/Folders/`.
-- [ ] T015 [US1] Criar a slice Placement: PUT (validar a requisição via catálogo, a pasta da collection, trocar de collection) e DELETE (desvincular, idempotente) — `Modules/Collections/Features/Placement/`.
-- [ ] T016 [US1] Testes de integração: CRUD de collections, pastas, placement, reordenação, troca de collection, desvincular, 409, 400 de profundidade e isolamento — `tests/RelayFox.IntegrationTests/Collections/OrganizeTests.cs`.
+- [x] T011 [US1] Criar o `CollectionLock` (transação + `SELECT … FOR UPDATE`) e o `CollectionTreeStore` (carrega e salva o `CollectionTree`) — `Modules/Collections/CollectionLock.cs`, `Modules/Collections/Persistence/CollectionTreeStore.cs`.
+- [x] T012 [US1] Implementar o `SavedRequestCatalog` (Requests) — `Modules/Requests/SavedRequestCatalog.cs`, `RequestsModule.cs`.
+- [x] T013 [US1] Criar as slices de collection: Create (409, limite de 200), List (contagens), Get, Rename — `Modules/Collections/Features/Collections/`.
+- [x] T014 [US1] Criar as slices de pasta: Create (profundidade, limite, nome entre irmãs), Rename — `Modules/Collections/Features/Folders/`.
+- [x] T015 [US1] Criar a slice Placement: PUT (validar a requisição via catálogo, a pasta da collection, trocar de collection) e DELETE (desvincular, idempotente) — `Modules/Collections/Features/Placement/`.
+- [x] T016 [US1] Testes de integração: CRUD de collections, pastas, placement, reordenação, troca de collection, desvincular, 409, 400 de profundidade e isolamento — `tests/RelayFox.IntegrationTests/Collections/OrganizeTests.cs`.
 
 ## Fase 6 — Árvore e mover pastas (equivale à "captura"; núcleo da estrutura)
 - [ ] T017 [US3] Criar a slice GetTree (uma consulta para pastas, uma para itens, catálogo para resumos, montagem em memória, órfãos ignorados) — `Modules/Collections/Features/Tree/`.
