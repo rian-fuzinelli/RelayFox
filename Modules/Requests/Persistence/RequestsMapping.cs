@@ -17,6 +17,18 @@ internal static class RequestsMapping
         spec.Property(s => s.Query).HasJsonConversion().IsRequired();
         spec.Property(s => s.Body).HasColumnType("bytea").IsRequired();
         spec.Property(s => s.ContentType).HasMaxLength(256);
+        spec.Property(s => s.BodyEncoding).HasMaxLength(8).HasDefaultValue(HttpRequestSpec.TextEncoding).IsRequired();
+    }
+
+    public static void ConfigureOptionalSpec(ComplexPropertyBuilder<HttpRequestSpec> spec)
+    {
+        spec.Property(s => s.Method).HasMaxLength(16);
+        spec.Property(s => s.Url).HasMaxLength(4096);
+        spec.Property(s => s.Headers).HasJsonConversion();
+        spec.Property(s => s.Query).HasJsonConversion();
+        spec.Property(s => s.Body).HasColumnType("bytea");
+        spec.Property(s => s.ContentType).HasMaxLength(256);
+        spec.Property(s => s.BodyEncoding).HasMaxLength(8);
     }
 }
 
@@ -44,6 +56,8 @@ internal sealed class RequestExecutionConfiguration : IEntityTypeConfiguration<R
             .IsDescending(false, true, true);
 
         builder.ComplexProperty(execution => execution.Request, RequestsMapping.ConfigureSpec);
+        builder.ComplexProperty(execution => execution.Template, RequestsMapping.ConfigureOptionalSpec);
+        builder.Property(execution => execution.EnvironmentName).HasMaxLength(100);
         builder.Property(execution => execution.Outcome)
             .HasConversion(outcome => outcome.ToWire(), wire => ExecutionOutcomeWire.Parse(wire))
             .HasMaxLength(32);

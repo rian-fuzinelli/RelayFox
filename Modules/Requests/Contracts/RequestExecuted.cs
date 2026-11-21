@@ -9,4 +9,5 @@ public sealed record RequestExecuted(
     string Outcome,
     int? StatusCode,
     long DurationMs,
-    DateTimeOffset StartedAt);
+    DateTimeOffset StartedAt,
+    string? EnvironmentName);

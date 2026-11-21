@@ -64,3 +64,29 @@ Content-Type: application/json
 
 ### Execute the saved request
 POST {{host}}/api/workspaces/{{workspace}}/requests/{{saveRequest.response.body.$.id}}/execute
+
+### ===== Environment Manager =====
+
+### Global variables (replace the whole set)
+PUT {{host}}/api/workspaces/{{workspace}}/variables
+Content-Type: application/json
+
+{ "variables": [ { "name": "baseUrl", "value": "https://example.com", "secret": false } ] }
+
+### Create an environment with a secret
+POST {{host}}/api/workspaces/{{workspace}}/environments
+Content-Type: application/json
+
+{ "name": "staging", "variables": [ { "name": "token", "value": "s3cr3t", "secret": true } ] }
+
+### Preview the resolution (secrets masked, nothing executed)
+POST {{host}}/api/workspaces/{{workspace}}/previews?environment=staging
+Content-Type: application/json
+
+{ "method": "GET", "url": "{{baseUrl}}/", "headers": { "Authorization": ["Bearer {{token}}"] } }
+
+### Execute with the environment
+POST {{host}}/api/workspaces/{{workspace}}/executions?environment=staging
+Content-Type: application/json
+
+{ "method": "GET", "url": "{{baseUrl}}/", "headers": { "Authorization": ["Bearer {{token}}"] } }

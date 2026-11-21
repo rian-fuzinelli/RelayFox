@@ -10,8 +10,14 @@ public sealed record HttpRequestSpec(
     byte[] Body,
     string? ContentType,
     bool FollowRedirects,
-    int? TimeoutMs)
+    int? TimeoutMs,
+    string BodyEncoding = HttpRequestSpec.TextEncoding)
 {
+    public const string TextEncoding = "text";
+    public const string Base64Encoding = "base64";
+
+    public bool HasTextBody => BodyEncoding == TextEncoding;
+
     public Uri BuildUri()
     {
         var extraQuery = Query.SelectMany(pair => pair.Value.Select(value => new KeyValuePair<string, string?>(pair.Key, value)));

@@ -4,6 +4,7 @@ using RelayFox.Api.Modules.Requests.Domain;
 using RelayFox.Api.Modules.Requests.Features.ExecuteRequest;
 using RelayFox.Api.Modules.Requests.Features.GetExecution;
 using RelayFox.Api.Modules.Requests.Features.ListExecutions;
+using RelayFox.Api.Modules.Requests.Features.PreviewRequest;
 using RelayFox.Api.Modules.Requests.Features.SavedRequests;
 using RelayFox.Api.Modules.Requests.Outbound;
 using RelayFox.Api.Modules.Workspaces.Contracts;
@@ -47,6 +48,7 @@ public static class RequestsModule
         services.AddScoped<GetSavedRequestHandler>();
         services.AddScoped<DeleteSavedRequestHandler>();
         services.AddScoped<ExecuteSavedRequestHandler>();
+        services.AddScoped<PreviewRequestHandler>();
         services.AddScoped<IWorkspaceUsage, WorkspaceUsageCounter>();
 
         return services;
@@ -58,6 +60,7 @@ public static class RequestsModule
         endpoints.MapListExecutions();
         endpoints.MapGetExecution();
         endpoints.MapSavedRequests();
+        endpoints.MapPreviewRequest();
         return endpoints;
     }
 }

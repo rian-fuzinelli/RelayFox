@@ -42,4 +42,23 @@ public sealed class ResultExtensionsTests
 
         Assert.Equal(410, Assert.IsType<ProblemHttpResult>(http).StatusCode);
     }
+
+    [Fact]
+    public void ToProblem_includes_metadata_as_extensions()
+    {
+        var error = Error.Validation("module.missing", "Missing.").WithMetadata("missing", new[] { "a", "b" });
+
+        var problem = Assert.IsType<ProblemHttpResult>(error.ToProblem());
+
+        Assert.Equal("module.missing", problem.ProblemDetails.Extensions["code"]);
+        Assert.Equal(new[] { "a", "b" }, problem.ProblemDetails.Extensions["missing"]);
+    }
+
+    [Fact]
+    public void Error_without_metadata_has_only_code_extension()
+    {
+        var problem = Assert.IsType<ProblemHttpResult>(Error.NotFound("x.y", "z").ToProblem());
+
+        Assert.Equal(["code"], problem.ProblemDetails.Extensions.Keys);
+    }
 }

@@ -6,7 +6,7 @@ namespace RelayFox.Api.Modules.Requests.Features.ExecuteRequest;
 
 public sealed class ExecuteRequestHandler(IWorkspaceAccess workspaces, RequestRunner runner)
 {
-    public async Task<Result<ExecutionDetailResponse>> HandleAsync(string token, RequestDefinition definition, CancellationToken cancellationToken)
+    public async Task<Result<ExecutionDetailResponse>> HandleAsync(string token, RequestDefinition definition, string? environment, CancellationToken cancellationToken)
     {
         var workspace = await workspaces.ResolveAsync(token, cancellationToken);
         if (workspace.IsFailure)
@@ -14,8 +14,8 @@ public sealed class ExecuteRequestHandler(IWorkspaceAccess workspaces, RequestRu
             return workspace.Error;
         }
 
-        var execution = await runner.RunAsync(workspace.Value, definition.ToSpec(), savedRequestId: null, cancellationToken);
-        return execution.ToDetail();
+        var execution = await runner.RunAsync(workspace.Value, definition.ToSpec(), savedRequestId: null, environment, cancellationToken);
+        return execution.IsFailure ? execution.Error : execution.Value.ToDetail();
     }
 }
 
@@ -25,9 +25,10 @@ internal static class ExecuteRequestEndpoint
         endpoints.MapPost("/api/workspaces/{token}/executions", async (
                 string token,
                 RequestDefinition definition,
+                string? environment,
                 ExecuteRequestHandler handler,
                 CancellationToken cancellationToken) =>
-                (await handler.HandleAsync(token, definition, cancellationToken))
+                (await handler.HandleAsync(token, definition, environment, cancellationToken))
                     .Match(execution => TypedResults.Created($"/api/workspaces/{token}/executions/{execution.Id}", execution)))
             .WithName("ExecuteRequest")
             .WithTags("Requests")

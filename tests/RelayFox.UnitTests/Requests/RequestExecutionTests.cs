@@ -55,4 +55,16 @@ public sealed class RequestExecutionTests
         Assert.Equal(wire, outcome.ToWire());
         Assert.Equal(outcome, ExecutionOutcomeWire.Parse(wire));
     }
+
+    [Fact]
+    public void Template_and_environment_are_kept_and_template_headers_masked()
+    {
+        var template = RequestDomainBuilders.Spec(headers: new() { ["Authorization"] = ["Bearer {{token}}"] });
+        var input = Input() with { Template = template, EnvironmentName = "staging" };
+
+        var execution = RequestExecution.Succeeded(input, Masker, Response(), [], durationMs: 1);
+
+        Assert.Equal("staging", execution.EnvironmentName);
+        Assert.Equal([SensitiveHeaderMasker.MaskedValue], execution.Template!.Headers["Authorization"]);
+    }
 }

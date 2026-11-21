@@ -67,6 +67,15 @@ Modules/Requests/
 - **Leitura para execução:** o provider faz `Unprotect`. Uma `CryptographicException` vira `EnvironmentErrors.SecretUnavailable(name)` → 500 ProblemDetails explícito, e a requisição não é enviada.
 - **Key ring:** `AddDataProtection().SetApplicationName("RelayFox").PersistKeysToDbContext<RelayFoxDbContext>()`. O `RelayFoxDbContext` implementa `IDataProtectionKeyContext` (tabela `data_protection_keys`).
 
+## Adendo da implementação — `ExecutionRedactor`
+O teste SC-001 encontrou um vazamento que o design não previa. O `response.finalUrl` (e, com redirects, a cadeia de URLs, assim como as mensagens de erro) é produzido pela própria execução e saía com o valor secreto resolvido, porque o mascaramento por origem só cobre o request gravado.
+
+**Correção:** `Modules/Requests/Templating/ExecutionRedactor.cs`.
+- A URL igual à resolvida é trocada pela versão mascarada (por origem).
+- Nos demais textos vindos da execução, os valores secretos usados (inclusive na forma codificada em URL) viram `***`. Isso vale só para segredos com **4 ou mais caracteres**, para não mascarar coincidências (ex.: o segredo `1` numa porta).
+
+**Limitação aceita:** um segredo com menos de 4 caracteres pode aparecer numa URL de redirect que o próprio destino montou.
+
 ## Erros
 | Error | Código | HTTP |
 |---|---|---|
