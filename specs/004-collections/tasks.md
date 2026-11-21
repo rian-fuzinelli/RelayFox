@@ -35,10 +35,10 @@ As fases seguem a estrutura obrigatória da skill, adaptada (fase da skill → e
 - [x] T016 [US1] Testes de integração: CRUD de collections, pastas, placement, reordenação, troca de collection, desvincular, 409, 400 de profundidade e isolamento — `tests/RelayFox.IntegrationTests/Collections/OrganizeTests.cs`.
 
 ## Fase 6 — Árvore e mover pastas (equivale à "captura"; núcleo da estrutura)
-- [ ] T017 [US3] Criar a slice GetTree (uma consulta para pastas, uma para itens, catálogo para resumos, montagem em memória, órfãos ignorados) — `Modules/Collections/Features/Tree/`.
-- [ ] T018 [US3] Criar a slice MoveFolder (ciclo → 409 com rollback, `CrossCollectionMove`, profundidade da subárvore) — `Modules/Collections/Features/Folders/MoveFolder.cs`.
-- [ ] T019 [US3] Testes: árvore aninhada e ordenada; ciclo direto e indireto → 409 com a árvore idêntica antes e depois (SC-002); mover para a raiz; profundidade da subárvore; 10 reordenações concorrentes → `0..n-1` sem duplicatas — `tests/RelayFox.IntegrationTests/Collections/TreeAndMoveTests.cs`.
-- [ ] T020 [P] Teste de performance SC-001: 500 requisições e 100 pastas, p95 da árvore abaixo de 200 ms — `tests/RelayFox.IntegrationTests/Collections/TreePerformanceTests.cs`.
+- [x] T017 [US3] Criar a slice GetTree (uma consulta para pastas, uma para itens, catálogo para resumos, montagem em memória, órfãos ignorados) — `Modules/Collections/Features/Tree/`.
+- [x] T018 [US3] Criar a slice MoveFolder (ciclo → 409 com rollback, `CrossCollectionMove`, profundidade da subárvore) — `Modules/Collections/Features/Folders/MoveFolder.cs`.
+- [x] T019 [US3] Testes: árvore aninhada e ordenada; ciclo direto e indireto → 409 com a árvore idêntica antes e depois (SC-002); mover para a raiz; profundidade da subárvore; 10 reordenações concorrentes → `0..n-1` sem duplicatas — `tests/RelayFox.IntegrationTests/Collections/TreeAndMoveTests.cs`.
+- [x] T020 [P] Teste de performance SC-001: 500 requisições e 100 pastas, p95 da árvore abaixo de 200 ms — `tests/RelayFox.IntegrationTests/Collections/TreePerformanceTests.cs`.
 
 ## Fase 7 — Variáveis e execução (equivale à "consulta")
 - [ ] T021 [US2] Implementar o `CollectionVariables` (Environments) e as slices GET/PUT `/collections/{id}/variables` — `Modules/Environments/CollectionVariables.cs`, `Modules/Collections/Features/Variables/`.
