@@ -12,7 +12,8 @@ namespace RelayFox.IntegrationTests.Environments;
 
 public sealed class SecretLeakTests(RelayFoxApiFactory factory, TargetServer target)
 {
-    private const string Secret = "Sup3r-S3cret-Value-7f2c";
+    // Generated per run: a fixed high-entropy literal in source is (rightly) flagged by secret scanners.
+    private static readonly string Secret = $"leak-probe-{Guid.NewGuid():N}";
 
     private readonly HttpClient _client = factory.CreateClient();
 
