@@ -46,12 +46,12 @@ As fases seguem a estrutura obrigatória da skill, adaptada (fase da skill → e
 - [x] T025 [US1] Teste de chave perdida: segredo cifrado com outro provider → 500 `environments.secret_unavailable`, sem chegar ao TargetServer — `tests/RelayFox.IntegrationTests/Environments/SecretUnavailableTests.cs`.
 
 ## Fase 7 — Preview (equivale à "consulta")
-- [ ] T026 [US3] Criar a slice PreviewRequest (`POST .../previews` e `GET .../requests/{id}/preview`, com `?environment=`) — `Modules/Requests/Features/PreviewRequest/`.
-- [ ] T027 [US3] Testes: preview mascarado com `usedVariables`; com ausentes lista `missingVariables` (200); preview de requisição salva; nada é gravado nem executado — `tests/RelayFox.IntegrationTests/Environments/PreviewTests.cs`.
+- [x] T026 [US3] Criar a slice PreviewRequest (`POST .../previews` e `GET .../requests/{id}/preview`, com `?environment=`) — `Modules/Requests/Features/PreviewRequest/`.
+- [x] T027 [US3] Testes: preview mascarado com `usedVariables`; com ausentes lista `missingVariables` (200); preview de requisição salva; nada é gravado nem executado — `tests/RelayFox.IntegrationTests/Environments/PreviewTests.cs`.
 
 ## Fase 8 — Requisições salvas com environment (substitui SignalR: não se aplica, ver contracts/events.md)
-- [ ] T028 [US4] Aceitar `?environment=` no `ExecuteSavedRequest` — `Modules/Requests/Features/SavedRequests/QuerySavedRequests.cs`, `SavedRequestEndpoints.cs`.
-- [ ] T029 [US4] Testes: salva com placeholders executada com `staging` aplica o staging e grava `environmentName`; excluir o environment mantém o histórico; body base64 não recebe substituição — `tests/RelayFox.IntegrationTests/Environments/SavedRequestEnvironmentTests.cs`.
+- [x] T028 [US4] Aceitar `?environment=` no `ExecuteSavedRequest` — `Modules/Requests/Features/SavedRequests/QuerySavedRequests.cs`, `SavedRequestEndpoints.cs`.
+- [x] T029 [US4] Testes: salva com placeholders executada com `staging` aplica o staging e grava `environmentName`; excluir o environment mantém o histórico; body base64 não recebe substituição — `tests/RelayFox.IntegrationTests/Environments/SavedRequestEnvironmentTests.cs`.
 
 ## Fase 9 — Testes finais e polish
 - [ ] T030 Teste ponta a ponta: globais → staging com segredo → salvar requisição → preview → executar → histórico mascarado → trocar o segredo → nova execução usa o valor novo (FR-014) — `tests/RelayFox.IntegrationTests/Environments/EnvironmentEndToEndTests.cs`.

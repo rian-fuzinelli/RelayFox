@@ -56,7 +56,7 @@ public sealed class DeleteSavedRequestHandler(SavedRequestStore store, RelayFoxD
 
 public sealed class ExecuteSavedRequestHandler(SavedRequestStore store, RequestRunner runner)
 {
-    public async Task<Result<ExecutionDetailResponse>> HandleAsync(string token, Guid id, CancellationToken cancellationToken)
+    public async Task<Result<ExecutionDetailResponse>> HandleAsync(string token, Guid id, string? environment, CancellationToken cancellationToken)
     {
         var owned = await store.FindAsync(token, id, cancellationToken);
         if (owned.IsFailure)
@@ -64,7 +64,7 @@ public sealed class ExecuteSavedRequestHandler(SavedRequestStore store, RequestR
             return owned.Error;
         }
 
-        var execution = await runner.RunAsync(owned.Value.Workspace, owned.Value.SavedRequest.Spec, owned.Value.SavedRequest.Id, environmentName: null, cancellationToken);
+        var execution = await runner.RunAsync(owned.Value.Workspace, owned.Value.SavedRequest.Spec, owned.Value.SavedRequest.Id, environment, cancellationToken);
         return execution.IsFailure ? execution.Error : execution.Value.ToDetail();
     }
 }

@@ -37,8 +37,8 @@ internal static class SavedRequestEndpoints
             .WithName("DeleteSavedRequest")
             .Produces(StatusCodes.Status204NoContent);
 
-        group.MapPost("/{id:guid}/execute", async (string token, Guid id, ExecuteSavedRequestHandler handler, CancellationToken cancellationToken) =>
-                (await handler.HandleAsync(token, id, cancellationToken))
+        group.MapPost("/{id:guid}/execute", async (string token, Guid id, string? environment, ExecuteSavedRequestHandler handler, CancellationToken cancellationToken) =>
+                (await handler.HandleAsync(token, id, environment, cancellationToken))
                     .Match(execution => TypedResults.Created($"/api/workspaces/{token}/executions/{execution.Id}", execution)))
             .WithName("ExecuteSavedRequest")
             .Produces<ExecutionDetailResponse>(StatusCodes.Status201Created);
