@@ -53,9 +53,9 @@ As fases seguem a estrutura obrigatória da skill, adaptada (fase da skill → e
 - [x] T028 [US4] Testes: a exclusão padrão desvincula e as requisições continuam existindo (SC-004); `deleteRequests=true` exclui; histórico intacto; excluir uma requisição salva remove a membership; `unassigned=true` — `tests/RelayFox.IntegrationTests/Collections/DeletionTests.cs`.
 
 ## Fase 9 — Testes finais e polish
-- [ ] T029 Teste ponta a ponta: collection → variáveis → pastas → mover requisições → árvore → executar com environment → excluir a pasta (desvincula) → histórico com o nome da collection — `tests/RelayFox.IntegrationTests/Collections/CollectionsEndToEndTests.cs`.
-- [ ] T030 [P] Exemplos de collections no `RelayFox.API.http` — `RelayFox.API.http`.
-- [ ] T031 Validar o quickstart manualmente, marcar a spec como Implementada e conferir os FRs — `quickstart.md`, `spec.md`.
+- [x] T029 Teste ponta a ponta: collection → variáveis → pastas → mover requisições → árvore → executar com environment → excluir a pasta (desvincula) → histórico com o nome da collection — `tests/RelayFox.IntegrationTests/Collections/CollectionsEndToEndTests.cs`.
+- [x] T030 [P] Exemplos de collections no `RelayFox.API.http` — `RelayFox.API.http`.
+- [x] T031 Validar o quickstart manualmente, marcar a spec como Implementada e conferir os FRs — `quickstart.md`, `spec.md`.
 
 ## Totais
 | Fase | Tarefas | `[P]` |

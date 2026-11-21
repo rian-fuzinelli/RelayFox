@@ -90,3 +90,39 @@ POST {{host}}/api/workspaces/{{workspace}}/executions?environment=staging
 Content-Type: application/json
 
 { "method": "GET", "url": "{{baseUrl}}/", "headers": { "Authorization": ["Bearer {{token}}"] } }
+
+### ===== Collections =====
+
+### Create a collection
+# @name createCollection
+POST {{host}}/api/workspaces/{{workspace}}/collections
+Content-Type: application/json
+
+{ "name": "Example API" }
+
+###
+@collection = {{createCollection.response.body.$.id}}
+
+### Collection variables (precedence: environment > collection > globals)
+PUT {{host}}/api/workspaces/{{workspace}}/collections/{{collection}}/variables
+Content-Type: application/json
+
+{ "variables": [ { "name": "baseUrl", "value": "https://example.com", "secret": false } ] }
+
+### Create a folder
+POST {{host}}/api/workspaces/{{workspace}}/collections/{{collection}}/folders
+Content-Type: application/json
+
+{ "name": "Home" }
+
+### Place a saved request in the collection (root, first position)
+PUT {{host}}/api/workspaces/{{workspace}}/requests/{{saveRequest.response.body.$.id}}/placement
+Content-Type: application/json
+
+{ "collectionId": "{{collection}}", "position": 0 }
+
+### Tree
+GET {{host}}/api/workspaces/{{workspace}}/collections/{{collection}}/tree
+
+### Delete the collection (requests become unassigned; add ?deleteRequests=true to delete them)
+DELETE {{host}}/api/workspaces/{{workspace}}/collections/{{collection}}
