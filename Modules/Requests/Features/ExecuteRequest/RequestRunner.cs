@@ -1,28 +1,72 @@
+using RelayFox.Api.Modules.Environments.Contracts;
 using RelayFox.Api.Modules.Requests.Contracts;
 using RelayFox.Api.Modules.Requests.Domain;
 using RelayFox.Api.Modules.Requests.Outbound;
+using RelayFox.Api.Modules.Requests.Templating;
 using RelayFox.Api.Modules.Workspaces.Contracts;
 using RelayFox.Api.Shared.Messaging;
 using RelayFox.Api.Shared.Persistence;
+using RelayFox.Api.Shared.Results;
 
 namespace RelayFox.Api.Modules.Requests.Features.ExecuteRequest;
 
+public sealed record PreparedRequest(ResolvedRequest Resolved, string? EnvironmentName);
+
 public sealed partial class RequestRunner(
     OutboundRequestExecutor executor,
+    IVariableScopeProvider scopes,
     RelayFoxDbContext db,
     SensitiveHeaderMasker masker,
     IIntegrationEventPublisher publisher,
     TimeProvider timeProvider,
     ILogger<RequestRunner> logger)
 {
-    public async Task<RequestExecution> RunAsync(WorkspaceRef workspace, HttpRequestSpec spec, Guid? savedRequestId, CancellationToken cancellationToken)
+    public async Task<Result<PreparedRequest>> PrepareAsync(WorkspaceRef workspace, HttpRequestSpec template, string? environmentName, CancellationToken cancellationToken)
     {
-        var input = new ExecutionInput(workspace.Id, savedRequestId, spec, timeProvider.GetUtcNow());
-        var result = await executor.ExecuteAsync(spec, cancellationToken);
+        var scope = await scopes.GetAsync(workspace.Id, environmentName, cancellationToken);
+        if (scope.IsFailure)
+        {
+            return scope.Error;
+        }
 
+        return new PreparedRequest(RequestTemplateResolver.Resolve(template, scope.Value), scope.Value.EnvironmentName);
+    }
+
+    public async Task<Result<RequestExecution>> RunAsync(
+        WorkspaceRef workspace, HttpRequestSpec template, Guid? savedRequestId, string? environmentName, CancellationToken cancellationToken)
+    {
+        var prepared = await PrepareAsync(workspace, template, environmentName, cancellationToken);
+        if (prepared.IsFailure)
+        {
+            return prepared.Error;
+        }
+
+        var resolved = prepared.Value.Resolved;
+        if (resolved.Missing.Count > 0)
+        {
+            return EnvironmentErrors.UnresolvedVariables(resolved.Missing);
+        }
+
+        var valid = HttpRequestRules.ValidateResolved(resolved.Real);
+        if (valid.IsFailure)
+        {
+            return valid.Error;
+        }
+
+        var input = new ExecutionInput(
+            workspace.Id,
+            savedRequestId,
+            resolved.Masked,
+            timeProvider.GetUtcNow(),
+            resolved.HadPlaceholders ? template : null,
+            prepared.Value.EnvironmentName);
+        var result = await executor.ExecuteAsync(resolved.Real, cancellationToken);
+
+        var redactor = new ExecutionRedactor(resolved);
+        var redirects = redactor.Redact(result.Redirects);
         var execution = result.Outcome == ExecutionOutcome.Success
-            ? RequestExecution.Succeeded(input, masker, result.Response!, result.Redirects, result.DurationMs)
-            : RequestExecution.Failed(input, masker, result.Outcome, result.ErrorMessage ?? result.Outcome.ToWire(), result.Redirects, result.DurationMs);
+            ? RequestExecution.Succeeded(input, masker, redactor.Redact(result.Response!), redirects, result.DurationMs)
+            : RequestExecution.Failed(input, masker, result.Outcome, redactor.Redact(result.ErrorMessage ?? result.Outcome.ToWire()), redirects, result.DurationMs);
 
         db.Add(execution);
         await db.SaveChangesAsync(cancellationToken);

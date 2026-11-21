@@ -10,7 +10,8 @@ public sealed record ResolvedRequest(
     HttpRequestSpec Masked,
     IReadOnlySet<string> Used,
     IReadOnlySet<string> Missing,
-    bool HadPlaceholders);
+    bool HadPlaceholders,
+    IReadOnlyCollection<string> SecretValues);
 
 public static class RequestTemplateResolver
 {
@@ -40,7 +41,13 @@ public static class RequestTemplateResolver
             Body = body is null ? spec.Body : Encoding.UTF8.GetBytes(body.Masked),
         };
 
-        return new ResolvedRequest(real, masked, context.Used, context.Missing, context.HadPlaceholders);
+        var secretValues = context.Used
+            .Select(name => scope.Variables[name])
+            .Where(variable => variable.Secret && variable.Value.Length > 0)
+            .Select(variable => variable.Value)
+            .ToArray();
+
+        return new ResolvedRequest(real, masked, context.Used, context.Missing, context.HadPlaceholders, secretValues);
     }
 
     private sealed class RenderContext(VariableScope scope)

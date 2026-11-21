@@ -64,7 +64,7 @@ public sealed class ExecuteSavedRequestHandler(SavedRequestStore store, RequestR
             return owned.Error;
         }
 
-        var execution = await runner.RunAsync(owned.Value.Workspace, owned.Value.SavedRequest.Spec, owned.Value.SavedRequest.Id, cancellationToken);
-        return execution.ToDetail();
+        var execution = await runner.RunAsync(owned.Value.Workspace, owned.Value.SavedRequest.Spec, owned.Value.SavedRequest.Id, environmentName: null, cancellationToken);
+        return execution.IsFailure ? execution.Error : execution.Value.ToDetail();
     }
 }

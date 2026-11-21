@@ -52,11 +52,11 @@ public sealed class RequestDefinitionValidator : AbstractValidator<RequestDefini
         RuleFor(definition => definition.Url)
             .NotEmpty()
             .MaximumLength(4096)
-            .Must(BeAbsoluteHttpUrl)
-            .WithMessage("Url must be an absolute http or https URL with a host.");
+            .Must(url => HttpRequestRules.IsAbsoluteHttpUrl(url) || HttpRequestRules.IsTemplate(url))
+            .WithMessage("Url must be an absolute http or https URL with a host, or contain {{variables}}.");
 
         RuleForEach(definition => definition.Headers!.Keys)
-            .Must(BeValidHeaderName)
+            .Must(name => HttpRequestRules.IsValidHeaderName(name) || HttpRequestRules.IsTemplate(name))
             .When(definition => definition.Headers is not null)
             .WithMessage("Header name '{PropertyValue}' is invalid.");
 
@@ -79,14 +79,6 @@ public sealed class RequestDefinitionValidator : AbstractValidator<RequestDefini
             .InclusiveBetween(1, outbound.MaxTimeoutMs)
             .When(definition => definition.TimeoutMs.HasValue);
     }
-
-    private static bool BeAbsoluteHttpUrl(string url) =>
-        Uri.TryCreate(url, UriKind.Absolute, out var uri)
-        && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
-        && !string.IsNullOrEmpty(uri.Host);
-
-    private static bool BeValidHeaderName(string name) =>
-        name.Length > 0 && name.All(character => character > 32 && character < 127 && !"()<>@,;:\\\"/[]?={}".Contains(character));
 
     private static bool IsBase64(string value) => Convert.TryFromBase64String(value, new byte[value.Length], out _);
 }

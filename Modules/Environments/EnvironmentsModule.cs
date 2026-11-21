@@ -1,3 +1,4 @@
+using RelayFox.Api.Modules.Environments.Contracts;
 using RelayFox.Api.Modules.Environments.Features;
 using RelayFox.Api.Modules.Environments.Security;
 
@@ -10,6 +11,7 @@ public static class EnvironmentsModule
         services.AddSingleton<SecretProtector>();
         services.AddScoped<GlobalsHandler>();
         services.AddScoped<EnvironmentsHandler>();
+        services.AddScoped<IVariableScopeProvider, VariableScopeProvider>();
         return services;
     }
 

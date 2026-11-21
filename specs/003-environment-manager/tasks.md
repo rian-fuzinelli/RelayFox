@@ -38,12 +38,12 @@ As fases seguem a estrutura obrigatória da skill, adaptada (fase da skill → e
 - [x] T019 [US2] Testes de integração do gerenciamento: CRUD, 409 sem diferenciar maiúsculas, manter segredo com `value: null`, 400 em secret novo sem valor, isolamento entre workspaces — `tests/RelayFox.IntegrationTests/Environments/EnvironmentManagementTests.cs`.
 
 ## Fase 6 — Resolução na execução (equivale à "captura"; núcleo da feature)
-- [ ] T020 [US1] Criar `VariableScopeProvider` (mescla environment sobre globais, decifra, `CryptographicException` → `SecretUnavailable`) — `Modules/Environments/VariableScopeProvider.cs`.
-- [ ] T021 [US1] Integrar no `RequestRunner` e no `ExecuteRequestHandler`: `?environment=` → scope → resolver → 400 com `missing` → revalidar URL e headers → executar a spec real → gravar a mascarada, o template e o nome do environment — `Modules/Requests/Features/ExecuteRequest/`.
-- [ ] T022 [US1] Expor `environmentName` e `template` no `ExecutionDetailResponse` e no summary — `Modules/Requests/Features/ExecutionDetail.cs`.
-- [ ] T023 [US1] Testes de integração: precedência environment > global; sem environment só globais; ausente → 400 com `missing`, histórico vazio e nenhum `RequestExecuted`; environment inexistente → 404; o destino recebe o valor real (via /echo); URL resolvida para metadata → `blocked_destination`; URL inválida depois da resolução → 400 — `tests/RelayFox.IntegrationTests/Environments/ExecuteWithEnvironmentTests.cs`.
-- [ ] T024 [US1] Teste SC-001: o valor secreto não aparece em nenhum JSON da API (execução, histórico, environment, preview) nem nas linhas `SELECT *` de `variable_sets` e `request_executions` — `tests/RelayFox.IntegrationTests/Environments/SecretLeakTests.cs`.
-- [ ] T025 [US1] Teste de chave perdida: segredo cifrado com outro provider → 500 `environments.secret_unavailable`, sem chegar ao TargetServer — `tests/RelayFox.IntegrationTests/Environments/SecretUnavailableTests.cs`.
+- [x] T020 [US1] Criar `VariableScopeProvider` (mescla environment sobre globais, decifra, `CryptographicException` → `SecretUnavailable`) — `Modules/Environments/VariableScopeProvider.cs`.
+- [x] T021 [US1] Integrar no `RequestRunner` e no `ExecuteRequestHandler`: `?environment=` → scope → resolver → 400 com `missing` → revalidar URL e headers → executar a spec real → gravar a mascarada, o template e o nome do environment — `Modules/Requests/Features/ExecuteRequest/`.
+- [x] T022 [US1] Expor `environmentName` e `template` no `ExecutionDetailResponse` e no summary — `Modules/Requests/Features/ExecutionDetail.cs`.
+- [x] T023 [US1] Testes de integração: precedência environment > global; sem environment só globais; ausente → 400 com `missing`, histórico vazio e nenhum `RequestExecuted`; environment inexistente → 404; o destino recebe o valor real (via /echo); URL resolvida para metadata → `blocked_destination`; URL inválida depois da resolução → 400 — `tests/RelayFox.IntegrationTests/Environments/ExecuteWithEnvironmentTests.cs`.
+- [x] T024 [US1] Teste SC-001: o valor secreto não aparece em nenhum JSON da API (execução, histórico, environment, preview) nem nas linhas `SELECT *` de `variable_sets` e `request_executions` — `tests/RelayFox.IntegrationTests/Environments/SecretLeakTests.cs`.
+- [x] T025 [US1] Teste de chave perdida: segredo cifrado com outro provider → 500 `environments.secret_unavailable`, sem chegar ao TargetServer — `tests/RelayFox.IntegrationTests/Environments/SecretUnavailableTests.cs`.
 
 ## Fase 7 — Preview (equivale à "consulta")
 - [ ] T026 [US3] Criar a slice PreviewRequest (`POST .../previews` e `GET .../requests/{id}/preview`, com `?environment=`) — `Modules/Requests/Features/PreviewRequest/`.
