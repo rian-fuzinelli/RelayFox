@@ -21,10 +21,10 @@ As fases seguem a estrutura obrigatória da skill, adaptada (fase da skill → e
 - [x] T006 [P] [US2] Adicionar `VariableSetKind.Collection`, `OwnerId` e `CreateForCollection` ao `VariableSet`, e os testes — `Modules/Environments/Domain/VariableSet.cs`, `tests/RelayFox.UnitTests/Environments/VariableSetTests.cs`.
 
 ## Fase 4 — EF Core e Migrations
-- [ ] T007 [US1] Criar `CollectionsConfiguration` (3 tabelas, FKs, índices únicos com `NULLS NOT DISTINCT` para irmãs) — `Modules/Collections/Persistence/CollectionsConfiguration.cs`.
-- [ ] T008 Mapear `OwnerId` e o índice parcial `collection` em `variable_sets`, e `CollectionId`/`CollectionName` em `request_executions` (+ `RequestExecution`/`ExecutionInput`) — `Modules/Environments/Persistence/`, `Modules/Requests/`.
-- [ ] T009 Gerar a migration `AddCollections`. *Pronto:* não toca webhooks nem workspaces — `Shared/Persistence/Migrations/`.
-- [ ] T010 Teste de persistência: round-trip da árvore, unicidade de nome entre irmãs na raiz (o `NULLS NOT DISTINCT` funciona), uma requisição em no máximo uma collection (PK) — `tests/RelayFox.IntegrationTests/Collections/PersistenceTests.cs`.
+- [x] T007 [US1] Criar `CollectionsConfiguration` (3 tabelas, FKs, índices únicos com `NULLS NOT DISTINCT` para irmãs) — `Modules/Collections/Persistence/CollectionsConfiguration.cs`.
+- [x] T008 Mapear `OwnerId` e o índice parcial `collection` em `variable_sets`, e `CollectionId`/`CollectionName` em `request_executions` (+ `RequestExecution`/`ExecutionInput`) — `Modules/Environments/Persistence/`, `Modules/Requests/`.
+- [x] T009 Gerar a migration `AddCollections`. *Pronto:* não toca webhooks nem workspaces — `Shared/Persistence/Migrations/`.
+- [x] T010 Teste de persistência: round-trip da árvore, unicidade de nome entre irmãs na raiz (o `NULLS NOT DISTINCT` funciona), uma requisição em no máximo uma collection (PK) — `tests/RelayFox.IntegrationTests/Collections/PersistenceTests.cs`.
 
 ## Fase 5 — Collections, pastas e placement (equivale à "criação")
 - [ ] T011 [US1] Criar o `CollectionLock` (transação + `SELECT … FOR UPDATE`) e o `CollectionTreeStore` (carrega e salva o `CollectionTree`) — `Modules/Collections/CollectionLock.cs`, `Modules/Collections/Persistence/CollectionTreeStore.cs`.

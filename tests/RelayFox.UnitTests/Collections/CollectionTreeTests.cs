@@ -222,8 +222,8 @@ public sealed class CollectionTreeTests
 
         var removed = _tree.RemoveFolder(gone.Id).Value;
 
-        Assert.Equal([gone.Id, nested.Id], removed.Folders.Select(f => f.Id).Order());
-        Assert.Equal([r1, r2], removed.Items.Select(i => i.SavedRequestId).Order());
+        Assert.Equal(new HashSet<Guid> { gone.Id, nested.Id }, removed.Folders.Select(f => f.Id).ToHashSet());
+        Assert.Equal(new HashSet<Guid> { r1, r2 }, removed.Items.Select(i => i.SavedRequestId).ToHashSet());
         Assert.Equal(["keep"], Names());
         Assert.Equal(0, keep.Position);
     }
