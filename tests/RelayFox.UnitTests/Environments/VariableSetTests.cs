@@ -78,4 +78,16 @@ public sealed class VariableSetTests
 
         Assert.Equal(new[] { "a", "b" }, error.Metadata!["missing"]);
     }
+
+    [Fact]
+    public void Collection_layer_is_owned_by_the_collection_and_has_no_name()
+    {
+        var collectionId = Guid.CreateVersion7();
+
+        var set = VariableSet.CreateForCollection(Guid.CreateVersion7(), collectionId, _time);
+
+        Assert.Equal(VariableSetKind.Collection, set.Kind);
+        Assert.Equal(collectionId, set.OwnerId);
+        Assert.Null(set.Name);
+    }
 }

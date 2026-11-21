@@ -9,6 +9,7 @@ internal sealed class VariableSetConfiguration : IEntityTypeConfiguration<Variab
 {
     private const string GlobalKind = "global";
     private const string EnvironmentKind = "environment";
+    private const string CollectionKind = "collection";
 
     public void Configure(EntityTypeBuilder<VariableSet> builder)
     {
@@ -17,8 +18,9 @@ internal sealed class VariableSetConfiguration : IEntityTypeConfiguration<Variab
         builder.Property(set => set.Id).ValueGeneratedNever();
 
         builder.Property(set => set.Kind)
-            .HasConversion(kind => kind == VariableSetKind.Global ? GlobalKind : EnvironmentKind,
-                value => value == GlobalKind ? VariableSetKind.Global : VariableSetKind.Environment)
+            .HasConversion(
+                kind => kind == VariableSetKind.Global ? GlobalKind : kind == VariableSetKind.Collection ? CollectionKind : EnvironmentKind,
+                value => value == GlobalKind ? VariableSetKind.Global : value == CollectionKind ? VariableSetKind.Collection : VariableSetKind.Environment)
             .HasMaxLength(16);
         builder.Property(set => set.Name).HasMaxLength(VariableSet.MaxNameLength);
         builder.Property(set => set.NormalizedName).HasMaxLength(VariableSet.MaxNameLength);
@@ -32,5 +34,10 @@ internal sealed class VariableSetConfiguration : IEntityTypeConfiguration<Variab
             .IsUnique()
             .HasFilter($"\"Kind\" = '{EnvironmentKind}'")
             .HasDatabaseName("ux_variable_sets_env_name");
+
+        builder.HasIndex(set => set.OwnerId)
+            .IsUnique()
+            .HasFilter($"\"Kind\" = '{CollectionKind}'")
+            .HasDatabaseName("ux_variable_sets_collection");
     }
 }

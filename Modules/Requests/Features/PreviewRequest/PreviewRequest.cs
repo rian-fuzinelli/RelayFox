@@ -33,7 +33,7 @@ public sealed class PreviewRequestHandler(IWorkspaceAccess workspaces, SavedRequ
 
     private async Task<Result<PreviewResponse>> PreviewAsync(WorkspaceRef workspace, HttpRequestSpec template, string? environment, CancellationToken cancellationToken)
     {
-        var prepared = await runner.PrepareAsync(workspace, template, environment, cancellationToken);
+        var prepared = await runner.PrepareAsync(workspace, template, environment, placement: null, cancellationToken);
         if (prepared.IsFailure)
         {
             return prepared.Error;

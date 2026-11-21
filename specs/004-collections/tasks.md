@@ -9,16 +9,16 @@
 As fases seguem a estrutura obrigatória da skill, adaptada (fase da skill → equivalente aqui).
 
 ## Fase 1 — Setup (contratos entre módulos)
-- [ ] T001 Criar os contratos `ICollectionPlacement` + `Placement` (Collections), `ISavedRequestCatalog` + `SavedRequestSummaryRef` + `SavedRequestDeleted` (Requests) e `ICollectionVariables` + `VariableView` + `VariableInputRef` (Environments) — `Modules/*/Contracts/`.
-- [ ] T002 Criar o `CollectionsModule` vazio e registrá-lo no `Program` — `Modules/Collections/CollectionsModule.cs`, `Program.cs`.
+- [x] T001 Criar os contratos `ICollectionPlacement` + `Placement` (Collections), `ISavedRequestCatalog` + `SavedRequestSummaryRef` + `SavedRequestDeleted` (Requests) e `ICollectionVariables` + `VariableView` + `VariableInputRef` (Environments) — `Modules/*/Contracts/`.
+- [x] T002 Criar o `CollectionsModule` vazio e registrá-lo no `Program` — `Modules/Collections/CollectionsModule.cs`, `Program.cs`.
 
 ## Fase 2 — Shared (sem mudanças de infraestrutura)
-- [ ] T003 Estender o `IVariableScopeProvider.GetAsync` com `Guid? collectionId` (os chamadores passam null) e o `RequestRunner.PrepareAsync`/`RunAsync` com `Placement?`; o comportamento continua igual — `Modules/Environments/`, `Modules/Requests/Features/ExecuteRequest/RequestRunner.cs`.
+- [x] T003 Estender o `IVariableScopeProvider.GetAsync` com `Guid? collectionId` (os chamadores passam null) e o `RequestRunner.PrepareAsync`/`RunAsync` com `Placement?`; o comportamento continua igual — `Modules/Environments/`, `Modules/Requests/Features/ExecuteRequest/RequestRunner.cs`.
 
 ## Fase 3 — Domínio
-- [ ] T004 [P] [US1] Criar `Collection`, `Folder`, `CollectionItem` e `CollectionErrors` (factories, Rename, normalização) e os testes — `Modules/Collections/Domain/`, `tests/RelayFox.UnitTests/Collections/CollectionEntitiesTests.cs`.
-- [ ] T005 [US1] Criar o `CollectionTree` (TDD): irmãos intercalados, `InsertFolder`, `PlaceRequest`, `MoveFolder`, `RemoveRequest`, `Subtree`, `Depth`, `IsDescendant`, recompactação e normalização de posição; com cerca de 20 testes — `Modules/Collections/Domain/CollectionTree.cs`, `tests/RelayFox.UnitTests/Collections/CollectionTreeTests.cs`.
-- [ ] T006 [P] [US2] Adicionar `VariableSetKind.Collection`, `OwnerId` e `CreateForCollection` ao `VariableSet`, e os testes — `Modules/Environments/Domain/VariableSet.cs`, `tests/RelayFox.UnitTests/Environments/VariableSetTests.cs`.
+- [x] T004 [P] [US1] Criar `Collection`, `Folder`, `CollectionItem` e `CollectionErrors` (factories, Rename, normalização) e os testes — `Modules/Collections/Domain/`, `tests/RelayFox.UnitTests/Collections/CollectionEntitiesTests.cs`.
+- [x] T005 [US1] Criar o `CollectionTree` (TDD): irmãos intercalados, `InsertFolder`, `PlaceRequest`, `MoveFolder`, `RemoveRequest`, `Subtree`, `Depth`, `IsDescendant`, recompactação e normalização de posição; com cerca de 20 testes — `Modules/Collections/Domain/CollectionTree.cs`, `tests/RelayFox.UnitTests/Collections/CollectionTreeTests.cs`.
+- [x] T006 [P] [US2] Adicionar `VariableSetKind.Collection`, `OwnerId` e `CreateForCollection` ao `VariableSet`, e os testes — `Modules/Environments/Domain/VariableSet.cs`, `tests/RelayFox.UnitTests/Environments/VariableSetTests.cs`.
 
 ## Fase 4 — EF Core e Migrations
 - [ ] T007 [US1] Criar `CollectionsConfiguration` (3 tabelas, FKs, índices únicos com `NULLS NOT DISTINCT` para irmãs) — `Modules/Collections/Persistence/CollectionsConfiguration.cs`.

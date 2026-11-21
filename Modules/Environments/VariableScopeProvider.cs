@@ -9,7 +9,7 @@ namespace RelayFox.Api.Modules.Environments;
 
 internal sealed class VariableScopeProvider(RelayFoxDbContext db, SecretProtector protector) : IVariableScopeProvider
 {
-    public async Task<Result<VariableScope>> GetAsync(Guid workspaceId, string? environmentName, CancellationToken cancellationToken)
+    public async Task<Result<VariableScope>> GetAsync(Guid workspaceId, string? environmentName, Guid? collectionId, CancellationToken cancellationToken)
     {
         var sets = db.Set<VariableSet>().AsNoTracking().Where(s => s.WorkspaceId == workspaceId);
         var global = await sets.SingleOrDefaultAsync(s => s.Kind == VariableSetKind.Global, cancellationToken);

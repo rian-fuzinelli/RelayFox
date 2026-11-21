@@ -63,6 +63,9 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<Guid?>("OwnerId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -74,6 +77,11 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("OwnerId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_variable_sets_collection")
+                        .HasFilter("\"Kind\" = 'collection'");
 
                     b.HasIndex("WorkspaceId")
                         .IsUnique()

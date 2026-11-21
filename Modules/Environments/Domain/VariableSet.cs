@@ -7,6 +7,7 @@ public enum VariableSetKind
 {
     Global,
     Environment,
+    Collection,
 }
 
 public sealed record Variable(string Name, string Value, bool Secret);
@@ -29,6 +30,8 @@ public sealed class VariableSet
 
     public VariableSetKind Kind { get; private set; }
 
+    public Guid? OwnerId { get; private set; }
+
     public string? Name { get; private set; }
 
     public string? NormalizedName { get; private set; }
@@ -41,6 +44,13 @@ public sealed class VariableSet
 
     public static VariableSet CreateGlobal(Guid workspaceId, TimeProvider timeProvider) =>
         Create(workspaceId, VariableSetKind.Global, name: null, timeProvider);
+
+    public static VariableSet CreateForCollection(Guid workspaceId, Guid collectionId, TimeProvider timeProvider)
+    {
+        var set = Create(workspaceId, VariableSetKind.Collection, name: null, timeProvider);
+        set.OwnerId = collectionId;
+        return set;
+    }
 
     public static VariableSet CreateEnvironment(Guid workspaceId, string name, TimeProvider timeProvider) =>
         Create(workspaceId, VariableSetKind.Environment, name, timeProvider);
