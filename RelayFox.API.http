@@ -1,0 +1,66 @@
+@host = http://localhost:5113
+
+### Create an inbox (optional ttlMinutes)
+# @name createInbox
+POST {{host}}/api/inboxes
+Content-Type: application/json
+
+{ "ttlMinutes": 60 }
+
+###
+@token = {{createInbox.response.body.$.token}}
+
+### Send a webhook to the inbox (any method, sub-route, headers or body)
+POST {{host}}/in/{{token}}/stripe?attempt=1
+Content-Type: application/json
+Stripe-Signature: t=1,v1=abc
+
+{ "type": "charge.succeeded" }
+
+### Inspect the inbox
+GET {{host}}/api/inboxes/{{token}}
+
+### List events (most recent first)
+GET {{host}}/api/inboxes/{{token}}/events?limit=50
+
+### Event detail (replace with an id from the list)
+GET {{host}}/api/inboxes/{{token}}/events/00000000-0000-0000-0000-000000000000
+
+### ===== Request Studio =====
+
+### Create a workspace
+# @name createWorkspace
+POST {{host}}/api/workspaces
+
+###
+@workspace = {{createWorkspace.response.body.$.token}}
+
+### Execute an ad-hoc request (Authorization is masked in history)
+POST {{host}}/api/workspaces/{{workspace}}/executions
+Content-Type: application/json
+
+{
+  "method": "GET",
+  "url": "https://example.com/",
+  "headers": { "Authorization": ["Bearer secret"] },
+  "timeoutMs": 10000
+}
+
+### Blocked destination (cloud metadata) -> outcome blocked_destination
+POST {{host}}/api/workspaces/{{workspace}}/executions
+Content-Type: application/json
+
+{ "method": "GET", "url": "http://169.254.169.254/latest/meta-data" }
+
+### Execution history
+GET {{host}}/api/workspaces/{{workspace}}/executions?limit=20
+
+### Save a request
+# @name saveRequest
+POST {{host}}/api/workspaces/{{workspace}}/requests
+Content-Type: application/json
+
+{ "name": "Example home", "method": "GET", "url": "https://example.com/" }
+
+### Execute the saved request
+POST {{host}}/api/workspaces/{{workspace}}/requests/{{saveRequest.response.body.$.id}}/execute

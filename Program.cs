@@ -1,0 +1,41 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.HttpOverrides;
+using RelayFox.Api.Modules.Requests;
+using RelayFox.Api.Modules.Webhooks;
+using RelayFox.Api.Modules.Workspaces;
+using RelayFox.Api.Shared.Messaging;
+using RelayFox.Api.Shared.Persistence;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddOpenApi();
+builder.Services.AddProblemDetails();
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase)));
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<IIntegrationEventPublisher, InProcessEventPublisher>();
+builder.Services.AddPersistence();
+builder.Services.AddWebhooksModule(builder.Configuration);
+builder.Services.AddWorkspacesModule();
+builder.Services.AddRequestsModule();
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto);
+
+var app = builder.Build();
+
+app.UseForwardedHeaders();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    await app.ApplyMigrationsAsync();
+}
+
+app.MapWebhooksModule();
+app.MapWorkspacesModule();
+app.MapRequestsModule();
+
+await app.RunAsync();
+
+public partial class Program;
