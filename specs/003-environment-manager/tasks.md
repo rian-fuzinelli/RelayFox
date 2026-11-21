@@ -54,9 +54,9 @@ As fases seguem a estrutura obrigatória da skill, adaptada (fase da skill → e
 - [x] T029 [US4] Testes: salva com placeholders executada com `staging` aplica o staging e grava `environmentName`; excluir o environment mantém o histórico; body base64 não recebe substituição — `tests/RelayFox.IntegrationTests/Environments/SavedRequestEnvironmentTests.cs`.
 
 ## Fase 9 — Testes finais e polish
-- [ ] T030 Teste ponta a ponta: globais → staging com segredo → salvar requisição → preview → executar → histórico mascarado → trocar o segredo → nova execução usa o valor novo (FR-014) — `tests/RelayFox.IntegrationTests/Environments/EnvironmentEndToEndTests.cs`.
-- [ ] T031 [P] Exemplos de environments no `RelayFox.API.http` — `RelayFox.API.http`.
-- [ ] T032 Validar o quickstart manualmente, marcar a spec como Implementada e conferir que todos os FRs têm teste — `quickstart.md`, `spec.md`.
+- [x] T030 Teste ponta a ponta: globais → staging com segredo → salvar requisição → preview → executar → histórico mascarado → trocar o segredo → nova execução usa o valor novo (FR-014) — `tests/RelayFox.IntegrationTests/Environments/EnvironmentEndToEndTests.cs`.
+- [x] T031 [P] Exemplos de environments no `RelayFox.API.http` — `RelayFox.API.http`.
+- [x] T032 Validar o quickstart manualmente, marcar a spec como Implementada e conferir que todos os FRs têm teste — `quickstart.md`, `spec.md`.
 
 ## Totais
 | Fase | Tarefas | `[P]` |

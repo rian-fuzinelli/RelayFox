@@ -1,6 +1,6 @@
 # Spec 003 — Environment Manager
 
-**Status:** Rascunho · **Data:** 2026-11-21 · **Constituição:** 1.1.0 · **Módulo:** `Environments` (consumido por `Requests`)
+**Status:** Implementada · **Data:** 2026-11-21 · **Constituição:** 1.1.0 · **Módulo:** `Environments` (consumido por `Requests`)
 
 ## Contexto
 No Request Studio (spec 002), cada requisição repete URLs, tokens e IDs fixos. Trocar de desenvolvimento para staging ou produção significa editar tudo à mão. O Environment Manager guarda **variáveis** por workspace e permite usá-las nas requisições com a sintaxe `{{nome}}`. Uma camada de **variáveis globais** do workspace é sobrescrita pelo **environment** escolhido na execução (ex.: `dev`, `staging`, `prod`).
