@@ -32,10 +32,10 @@ As fases seguem a estrutura obrigatória da skill, adaptada (fase da skill → e
 - [x] T015 Teste de persistência: round-trip de VariableSet (global e environment, segredo como ciphertext), índices únicos (duplicado → `DbUpdateException`) e execução com Template e EnvironmentName — `tests/RelayFox.IntegrationTests/Environments/PersistenceTests.cs`.
 
 ## Fase 5 — Gerenciamento (equivale à "criação")
-- [ ] T016 [US2] Criar `VariableSetValidator` (nome, tamanho do valor, máximo de 500, duplicados sem diferenciar maiúsculas) e `EnvironmentBodyValidator`; testes unitários — `Modules/Environments/Features/VariableValidation.cs`, `tests/RelayFox.UnitTests/Environments/VariableValidatorTests.cs`.
-- [ ] T017 [US2] Criar as slices GetGlobals e ReplaceGlobals (cria o global sob demanda; resposta mascarada) e o `EnvironmentsModule` — `Modules/Environments/Features/Globals/`, `Modules/Environments/EnvironmentsModule.cs`, `Program.cs`.
-- [ ] T018 [US2] Criar as slices de environment: Create (409 por nome normalizado), List, Get, Update (rename + replace), Delete — `Modules/Environments/Features/Environments/`.
-- [ ] T019 [US2] Testes de integração do gerenciamento: CRUD, 409 sem diferenciar maiúsculas, manter segredo com `value: null`, 400 em secret novo sem valor, isolamento entre workspaces — `tests/RelayFox.IntegrationTests/Environments/EnvironmentManagementTests.cs`.
+- [x] T016 [US2] Criar `VariableSetValidator` (nome, tamanho do valor, máximo de 500, duplicados sem diferenciar maiúsculas) e `EnvironmentBodyValidator`; testes unitários — `Modules/Environments/Features/VariableValidation.cs`, `tests/RelayFox.UnitTests/Environments/VariableValidatorTests.cs`.
+- [x] T017 [US2] Criar as slices GetGlobals e ReplaceGlobals (cria o global sob demanda; resposta mascarada) e o `EnvironmentsModule` — `Modules/Environments/Features/Globals/`, `Modules/Environments/EnvironmentsModule.cs`, `Program.cs`.
+- [x] T018 [US2] Criar as slices de environment: Create (409 por nome normalizado), List, Get, Update (rename + replace), Delete — `Modules/Environments/Features/Environments/`.
+- [x] T019 [US2] Testes de integração do gerenciamento: CRUD, 409 sem diferenciar maiúsculas, manter segredo com `value: null`, 400 em secret novo sem valor, isolamento entre workspaces — `tests/RelayFox.IntegrationTests/Environments/EnvironmentManagementTests.cs`.
 
 ## Fase 6 — Resolução na execução (equivale à "captura"; núcleo da feature)
 - [ ] T020 [US1] Criar `VariableScopeProvider` (mescla environment sobre globais, decifra, `CryptographicException` → `SecretUnavailable`) — `Modules/Environments/VariableScopeProvider.cs`.

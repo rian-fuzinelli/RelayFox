@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using RelayFox.Api.Modules.Environments.Features;
 using RelayFox.Api.Modules.Requests.Features;
 using RelayFox.Api.Modules.Requests.Features.ExecuteRequest;
 using RelayFox.Api.Modules.Webhooks.Features.CaptureWebhook;
@@ -43,4 +44,18 @@ public static class ApiClientExtensions
 
     public static RequestDefinition Get(string url) =>
         new("GET", url, Headers: null, Query: null, Body: null, BodyEncoding: null, ContentType: null, FollowRedirects: null, TimeoutMs: null);
+
+    public static async Task<VariablesResponse> PutVariablesAsync(this HttpClient client, string workspaceToken, IReadOnlyList<VariableDto> variables)
+    {
+        var response = await client.PutAsJsonAsync($"/api/workspaces/{workspaceToken}/variables", new ReplaceVariablesBody(variables), TestContext.Current.CancellationToken);
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<VariablesResponse>(TestContext.Current.CancellationToken))!;
+    }
+
+    public static async Task<EnvironmentResponse> CreateEnvironmentAsync(this HttpClient client, string workspaceToken, string name, IReadOnlyList<VariableDto> variables)
+    {
+        var response = await client.PostAsJsonAsync($"/api/workspaces/{workspaceToken}/environments", new EnvironmentBody(name, variables), TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        return (await response.Content.ReadFromJsonAsync<EnvironmentResponse>(TestContext.Current.CancellationToken))!;
+    }
 }
