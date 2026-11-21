@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="RelayFox.API.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="tests/RelayFox.UnitTests/RelayFox.UnitTests.csproj" />
+    <Project Path="tests/RelayFox.IntegrationTests/RelayFox.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
