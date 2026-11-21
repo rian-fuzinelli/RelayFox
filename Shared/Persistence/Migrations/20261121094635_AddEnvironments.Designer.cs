@@ -13,7 +13,7 @@ using RelayFox.Api.Shared.Persistence;
 namespace RelayFox.Api.Shared.Persistence.Migrations
 {
     [DbContext(typeof(RelayFoxDbContext))]
-    [Migration("20261121094551_AddEnvironments")]
+    [Migration("20261121094635_AddEnvironments")]
     partial class AddEnvironments
     {
         /// <inheritdoc />
@@ -43,6 +43,52 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("data_protection_keys", (string)null);
+                });
+
+            modelBuilder.Entity("RelayFox.Api.Modules.Environments.Domain.VariableSet", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Variables")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<Guid>("WorkspaceId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WorkspaceId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_variable_sets_global")
+                        .HasFilter("\"Kind\" = 'global'");
+
+                    b.HasIndex("WorkspaceId", "NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("ux_variable_sets_env_name")
+                        .HasFilter("\"Kind\" = 'environment'");
+
+                    b.ToTable("variable_sets", "environments");
                 });
 
             modelBuilder.Entity("RelayFox.Api.Modules.Requests.Domain.RequestExecution", b =>

@@ -26,10 +26,10 @@ As fases seguem a estrutura obrigatória da skill, adaptada (fase da skill → e
 - [x] T011 [US1] Adicionar `EnvironmentName` e `Template` a `RequestExecution` (o input passa a carregar a spec real, a mascarada e o template) e ao `RequestExecuted`; ajustar testes — `Modules/Requests/Domain/RequestExecution.cs`, `Modules/Requests/Contracts/RequestExecuted.cs`.
 
 ## Fase 4 — EF Core e Migrations
-- [ ] T012 [US2] Criar `VariableSetConfiguration` (schema `environments`, variables em jsonb, kind como string, índices únicos parciais) — `Modules/Environments/Persistence/VariableSetConfiguration.cs`.
-- [ ] T013 Mapear `BodyEncoding` (default `'text'`), `EnvironmentName` e o complex type opcional `Template` em `RequestsMapping` — `Modules/Requests/Persistence/RequestsMapping.cs`.
-- [ ] T014 Gerar a migration `AddEnvironments` (variable_sets, data_protection_keys e as colunas novas em requests). *Pronto:* não altera webhooks nem workspaces — `Shared/Persistence/Migrations/`.
-- [ ] T015 Teste de persistência: round-trip de VariableSet (global e environment, segredo como ciphertext), índices únicos (duplicado → `DbUpdateException`) e execução com Template e EnvironmentName — `tests/RelayFox.IntegrationTests/Environments/PersistenceTests.cs`.
+- [x] T012 [US2] Criar `VariableSetConfiguration` (schema `environments`, variables em jsonb, kind como string, índices únicos parciais) — `Modules/Environments/Persistence/VariableSetConfiguration.cs`.
+- [x] T013 Mapear `BodyEncoding` (default `'text'`), `EnvironmentName` e o complex type opcional `Template` em `RequestsMapping` — `Modules/Requests/Persistence/RequestsMapping.cs`.
+- [x] T014 Gerar a migration `AddEnvironments` (variable_sets, data_protection_keys e as colunas novas em requests). *Pronto:* não altera webhooks nem workspaces — `Shared/Persistence/Migrations/`.
+- [x] T015 Teste de persistência: round-trip de VariableSet (global e environment, segredo como ciphertext), índices únicos (duplicado → `DbUpdateException`) e execução com Template e EnvironmentName — `tests/RelayFox.IntegrationTests/Environments/PersistenceTests.cs`.
 
 ## Fase 5 — Gerenciamento (equivale à "criação")
 - [ ] T016 [US2] Criar `VariableSetValidator` (nome, tamanho do valor, máximo de 500, duplicados sem diferenciar maiúsculas) e `EnvironmentBodyValidator`; testes unitários — `Modules/Environments/Features/VariableValidation.cs`, `tests/RelayFox.UnitTests/Environments/VariableValidatorTests.cs`.

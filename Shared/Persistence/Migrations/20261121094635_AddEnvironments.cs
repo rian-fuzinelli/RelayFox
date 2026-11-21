@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+﻿using System;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -10,6 +11,9 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.EnsureSchema(
+                name: "environments");
+
             migrationBuilder.AddColumn<string>(
                 name: "Spec_BodyEncoding",
                 schema: "requests",
@@ -102,11 +106,50 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                 type: "character varying(4096)",
                 maxLength: 4096,
                 nullable: true);
+
+            migrationBuilder.CreateTable(
+                name: "variable_sets",
+                schema: "environments",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    WorkspaceId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Kind = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: false),
+                    Name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    NormalizedName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    Variables = table.Column<string>(type: "jsonb", nullable: false),
+                    CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
+                    UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_variable_sets", x => x.Id);
+                });
+
+            migrationBuilder.CreateIndex(
+                name: "ux_variable_sets_env_name",
+                schema: "environments",
+                table: "variable_sets",
+                columns: new[] { "WorkspaceId", "NormalizedName" },
+                unique: true,
+                filter: "\"Kind\" = 'environment'");
+
+            migrationBuilder.CreateIndex(
+                name: "ux_variable_sets_global",
+                schema: "environments",
+                table: "variable_sets",
+                column: "WorkspaceId",
+                unique: true,
+                filter: "\"Kind\" = 'global'");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "variable_sets",
+                schema: "environments");
+
             migrationBuilder.DropColumn(
                 name: "Spec_BodyEncoding",
                 schema: "requests",
