@@ -15,6 +15,7 @@ public static class CollectionsModule
         services.AddScoped<StructureHandler>();
         services.AddScoped<GetTreeHandler>();
         services.AddScoped<ICollectionPlacement, CollectionPlacement>();
+        services.AddScoped<ICollectionTraversal, CollectionTraversal>();
         services.AddScoped<DeleteStructureHandler>();
         services.AddScoped<IIntegrationEventHandler<SavedRequestDeleted>, SavedRequestDeletedHandler>();
         return services;

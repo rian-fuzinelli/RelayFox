@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.HttpOverrides;
 using RelayFox.Api.Modules.Collections;
 using RelayFox.Api.Modules.Environments;
 using RelayFox.Api.Modules.Mocks;
+using RelayFox.Api.Modules.Replay;
 using RelayFox.Api.Modules.Requests;
 using RelayFox.Api.Modules.Webhooks;
 using RelayFox.Api.Modules.Workspaces;
@@ -29,6 +30,7 @@ builder.Services.AddEnvironmentsModule();
 builder.Services.AddRequestsModule();
 builder.Services.AddCollectionsModule();
 builder.Services.AddMocksModule();
+builder.Services.AddReplayModule();
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto);
 
@@ -48,6 +50,7 @@ app.MapEnvironmentsModule();
 app.MapRequestsModule();
 app.MapCollectionsModule();
 app.MapMocksModule();
+app.MapReplayModule();
 
 await app.RunAsync();
 

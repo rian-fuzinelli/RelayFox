@@ -69,3 +69,10 @@ public sealed record ReplayCompleted(Guid ReplayId, Guid WorkspaceId, string Sou
 public sealed record CollectionRunCompleted(Guid RunId, Guid WorkspaceId, Guid CollectionId, string Status,
     int Total, int Succeeded, int Failed, int Skipped, DateTimeOffset CompletedAt);
 ```
+
+## Notas da implementação
+- A entidade se chama `ReplayRecord` no código, para não colidir com o namespace `Modules.Replay`.
+- `Overrides` guarda só os **nomes** dos headers editados (os valores podem ser segredos).
+- No replay de evento, `Content-Type` e `Expect` também saem da lista de headers. O content-type vai pelo campo próprio do envio.
+- `ICollectionTraversal` ganhou `ContainsAsync`, usado para marcar como `skipped` um request removido da collection durante o run.
+- O round-trip de persistência do run é coberto pelos testes de `GET /runs/{id}`. Não há endpoint para apagar runs, então o cascade dos itens não tem teste próprio.

@@ -1,6 +1,6 @@
 # Spec 006 — Replay Engine
 
-**Status:** Rascunho · **Data:** 2026-11-22 · **Constituição:** 1.1.0 · **Módulo:** `Replay`
+**Status:** Implementada · **Data:** 2026-11-22 · **Constituição:** 1.1.0 · **Módulo:** `Replay`
 
 ## Contexto
 Depurar uma integração quase sempre significa **repetir** algo que já aconteceu:
