@@ -53,3 +53,9 @@ public sealed record MockCallReceived(Guid CallId, Guid MockServerId, Guid Works
     string Outcome, int Status, Guid? RuleId, DateTimeOffset ReceivedAt);
 ```
 O `GetPublicAsync` devolve só as variáveis não secretas e ignora um environment inexistente.
+
+## Notas da implementação
+- `MockRule.Response` e `Conditions` ficaram em colunas `jsonb` (o body vai em base64 dentro do JSON), em vez de colunas `Response_*`.
+- Em `mock_calls`, os campos da requisição foram gravados em colunas próprias (method, path, query, headers, body, metadata), como em `captured_events`.
+- `Outcome` é gravado como texto (`Matched`, `PayloadTooLarge`…); a API e o evento usam `matched`/`payload_too_large`.
+- `RulesVersion` é incrementado com um `UPDATE … SET rules_version = rules_version + 1` na mesma transação da mudança de regra, para que duas edições simultâneas nunca compartilhem a mesma versão de cache.

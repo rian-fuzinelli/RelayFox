@@ -13,4 +13,7 @@ public sealed record VariableScope(string? EnvironmentName, IReadOnlyDictionary<
 public interface IVariableScopeProvider
 {
     Task<Result<VariableScope>> GetAsync(Guid workspaceId, string? environmentName, Guid? collectionId, CancellationToken cancellationToken);
+
+    /// <summary>Non-secret variables only (globals overridden by the environment); a missing environment is ignored.</summary>
+    Task<VariableScope> GetPublicAsync(Guid workspaceId, string? environmentName, CancellationToken cancellationToken);
 }

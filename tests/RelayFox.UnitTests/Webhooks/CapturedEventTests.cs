@@ -1,3 +1,4 @@
+using RelayFox.Api.Shared.Http;
 using System.Text;
 using RelayFox.Api.Modules.Webhooks.Domain;
 
