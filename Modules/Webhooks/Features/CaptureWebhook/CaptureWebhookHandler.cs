@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using RelayFox.Api.Modules.Webhooks.Contracts;
 using RelayFox.Api.Modules.Webhooks.Domain;
@@ -67,8 +68,12 @@ public sealed partial class CaptureWebhookHandler(
     {
         try
         {
+            var workspaceId = await db.Set<InboxLink>().AsNoTracking()
+                .Where(link => link.InboxId == inbox.Id)
+                .Select(link => (Guid?)link.WorkspaceId)
+                .SingleOrDefaultAsync(cancellationToken);
             await publisher.PublishAsync(
-                new WebhookReceived(webhookEvent.Id, inbox.Id, inbox.Token.Value, webhookEvent.Method, webhookEvent.Path, webhookEvent.SizeBytes, webhookEvent.ReceivedAt),
+                new WebhookReceived(webhookEvent.Id, inbox.Id, inbox.Token.Value, webhookEvent.Method, webhookEvent.Path, webhookEvent.SizeBytes, webhookEvent.ReceivedAt, workspaceId),
                 cancellationToken);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)

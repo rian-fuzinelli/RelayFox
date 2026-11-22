@@ -19,4 +19,5 @@ public sealed record CollectionRunCompleted(
     int Succeeded,
     int Failed,
     int Skipped,
-    DateTimeOffset CompletedAt);
+    DateTimeOffset CompletedAt,
+    IReadOnlyList<Guid> ExecutionIds);

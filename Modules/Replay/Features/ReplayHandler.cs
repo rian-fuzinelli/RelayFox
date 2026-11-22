@@ -156,7 +156,8 @@ public sealed partial class ReplayHandler(
         run.Finish(stopped, timeProvider.GetUtcNow());
         await db.SaveChangesAsync(CancellationToken.None);
         await PublishAsync(
-            new CollectionRunCompleted(run.Id, run.WorkspaceId, run.CollectionId, Wire(run.Status), run.Total, run.Succeeded, run.Failed, run.Skipped, run.CompletedAt!.Value));
+            new CollectionRunCompleted(run.Id, run.WorkspaceId, run.CollectionId, Wire(run.Status), run.Total, run.Succeeded, run.Failed, run.Skipped, run.CompletedAt!.Value,
+                [.. run.Items.Where(i => i.ExecutionId is not null).Select(i => i.ExecutionId!.Value)]));
         return run.ToResponse();
     }
 

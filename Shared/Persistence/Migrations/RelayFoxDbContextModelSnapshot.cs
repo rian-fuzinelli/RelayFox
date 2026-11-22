@@ -807,6 +807,75 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                     b.ToTable("saved_requests", "requests");
                 });
 
+            modelBuilder.Entity("RelayFox.Api.Modules.Timeline.Domain.EntryLink", b =>
+                {
+                    b.Property<Guid>("EntryId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("TargetKind")
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<Guid>("TargetId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("EntryId", "TargetKind", "TargetId");
+
+                    b.HasIndex("TargetKind", "TargetId");
+
+                    b.ToTable("entry_links", "timeline");
+                });
+
+            modelBuilder.Entity("RelayFox.Api.Modules.Timeline.Domain.TimelineEntry", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("InboxToken")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<bool>("IsFailure")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<DateTimeOffset>("OccurredAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("ParentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("RecordedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("SourceId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Summary")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<Guid>("WorkspaceId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Kind", "SourceId")
+                        .IsUnique();
+
+                    b.HasIndex("WorkspaceId", "OccurredAt", "Id")
+                        .IsDescending(false, true, true);
+
+                    b.HasIndex("WorkspaceId", "Kind", "OccurredAt", "Id")
+                        .IsDescending(false, false, true, true);
+
+                    b.ToTable("entries", "timeline");
+                });
+
             modelBuilder.Entity("RelayFox.Api.Modules.Webhooks.Domain.CapturedEvent", b =>
                 {
                     b.Property<Guid>("Id")
@@ -892,6 +961,24 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                     b.ToTable("inboxes", "webhooks");
                 });
 
+            modelBuilder.Entity("RelayFox.Api.Modules.Webhooks.Domain.InboxLink", b =>
+                {
+                    b.Property<Guid>("InboxId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("LinkedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("WorkspaceId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("InboxId");
+
+                    b.HasIndex("WorkspaceId");
+
+                    b.ToTable("inbox_links", "webhooks");
+                });
+
             modelBuilder.Entity("RelayFox.Api.Modules.Workspaces.Domain.Workspace", b =>
                 {
                     b.Property<Guid>("Id")
@@ -968,6 +1055,15 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("RelayFox.Api.Modules.Timeline.Domain.EntryLink", b =>
+                {
+                    b.HasOne("RelayFox.Api.Modules.Timeline.Domain.TimelineEntry", null)
+                        .WithMany("Links")
+                        .HasForeignKey("EntryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("RelayFox.Api.Modules.Webhooks.Domain.CapturedEvent", b =>
                 {
                     b.HasOne("RelayFox.Api.Modules.Webhooks.Domain.Inbox", null)
@@ -977,9 +1073,23 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("RelayFox.Api.Modules.Webhooks.Domain.InboxLink", b =>
+                {
+                    b.HasOne("RelayFox.Api.Modules.Webhooks.Domain.Inbox", null)
+                        .WithOne()
+                        .HasForeignKey("RelayFox.Api.Modules.Webhooks.Domain.InboxLink", "InboxId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("RelayFox.Api.Modules.Replay.Domain.CollectionRun", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("RelayFox.Api.Modules.Timeline.Domain.TimelineEntry", b =>
+                {
+                    b.Navigation("Links");
                 });
 #pragma warning restore 612, 618
         }

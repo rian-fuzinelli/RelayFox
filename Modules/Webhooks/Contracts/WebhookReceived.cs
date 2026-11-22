@@ -7,4 +7,5 @@ public sealed record WebhookReceived(
     string Method,
     string Path,
     long SizeBytes,
-    DateTimeOffset ReceivedAt);
+    DateTimeOffset ReceivedAt,
+    Guid? WorkspaceId = null);

@@ -6,6 +6,7 @@ using RelayFox.Api.Modules.Collections;
 using RelayFox.Api.Modules.Environments;
 using RelayFox.Api.Modules.Mocks;
 using RelayFox.Api.Modules.Replay;
+using RelayFox.Api.Modules.Timeline;
 using RelayFox.Api.Modules.Requests;
 using RelayFox.Api.Modules.Webhooks;
 using RelayFox.Api.Modules.Workspaces;
@@ -31,6 +32,7 @@ builder.Services.AddRequestsModule();
 builder.Services.AddCollectionsModule();
 builder.Services.AddMocksModule();
 builder.Services.AddReplayModule();
+builder.Services.AddTimelineModule();
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto);
 
@@ -51,6 +53,7 @@ app.MapRequestsModule();
 app.MapCollectionsModule();
 app.MapMocksModule();
 app.MapReplayModule();
+app.MapTimelineModule();
 
 await app.RunAsync();
 

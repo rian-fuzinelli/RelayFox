@@ -1,4 +1,5 @@
 using FluentValidation;
+using RelayFox.Api.Modules.Webhooks.Features;
 using RelayFox.Api.Modules.Webhooks.Features.CaptureWebhook;
 using RelayFox.Api.Modules.Webhooks.Features.CreateInbox;
 using RelayFox.Api.Modules.Webhooks.Features.GetEvent;
@@ -27,6 +28,7 @@ public static class WebhooksModule
         services.AddScoped<GetInboxHandler>();
         services.AddScoped<ListEventsHandler>();
         services.AddScoped<GetEventHandler>();
+        services.AddScoped<InboxLinksHandler>();
         services.AddScoped<Contracts.ICapturedEventSource, CapturedEventSource>();
         services.AddSingleton<IInboxNotifier, SignalRInboxNotifier>();
 
@@ -47,6 +49,7 @@ public static class WebhooksModule
         endpoints.MapGetInbox();
         endpoints.MapListEvents();
         endpoints.MapGetEvent();
+        endpoints.MapInboxLinks();
         endpoints.MapHub<InboxHub>(InboxHub.Route);
         return endpoints;
     }
