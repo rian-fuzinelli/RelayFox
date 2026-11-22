@@ -8,8 +8,8 @@ No .NET, `:` vira `__` em variáveis de ambiente (`ConnectionStrings:Postgres` �
 
 | Variável | Obrigatória | Exemplo | Descrição |
 |---|---|---|---|
-| `ConnectionStrings__Postgres` | sim | `Host=db;Port=5432;Database=relayfox;Username=relayfox;Password=***` | Banco principal (EF Core + chaves do Data Protection). |
-| `ConnectionStrings__Redis` | recomendada | `redis:6379,password=***,ssl=true` | Backplane do SignalR. Sem ela, os hubs funcionam só numa instância. |
+| `ConnectionStrings__Postgres` | sim | `Host=db;Port=5432;Database=relayfox;Username=relayfox;Password=<senha>` | Banco principal (EF Core + chaves do Data Protection). |
+| `ConnectionStrings__Redis` | recomendada | `redis:6379,password=<senha>,ssl=true` | Backplane do SignalR. Sem ela, os hubs funcionam só numa instância. |
 | `Webhooks__PublicBaseUrl` | sim | `https://relayfox.example.com` | Base das URLs públicas das inboxes. |
 | `Mocks__PublicBaseUrl` | não | `https://mocks.example.com` | Base das URLs dos mocks. Usa `Webhooks__PublicBaseUrl` se ausente. |
 | `ASPNETCORE_ENVIRONMENT` | não | `Production` | Já é `Production` na imagem. |
