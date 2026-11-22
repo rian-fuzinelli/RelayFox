@@ -1,6 +1,6 @@
 # Spec 007 — Timeline
 
-**Status:** Rascunho · **Data:** 2026-11-22 · **Constituição:** 1.1.0 · **Módulo:** `Timeline`
+**Status:** Implementada · **Data:** 2026-11-22 · **Constituição:** 1.1.0 · **Módulo:** `Timeline`
 
 ## Contexto
 Cada módulo do RelayFox tem o seu próprio histórico: eventos da inbox, execuções, chamadas ao mock, replays e runs. Para entender **o que aconteceu, em que ordem**, o desenvolvedor hoje precisa abrir cada um separadamente.

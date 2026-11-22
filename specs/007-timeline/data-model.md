@@ -38,3 +38,9 @@ public sealed record WebhookReceived(Guid EventId, Guid InboxId, string InboxTok
 public sealed record CollectionRunCompleted(Guid RunId, Guid WorkspaceId, Guid CollectionId, string Status,
     int Total, int Succeeded, int Failed, int Skipped, DateTimeOffset CompletedAt, IReadOnlyList<Guid> ExecutionIds);
 ```
+
+## Notas da implementação
+- `TimelineEntry.ParentId` guarda o `InboxId` nas entradas `webhook` (além do `mockServerId` e do `collectionId` previstos).
+- O erro de vínculo em outro workspace fica em `InboxLinksHandler.LinkedElsewhere` (`webhooks.inbox_linked_elsewhere`), junto do slice, em vez de `WebhookErrors`.
+- A ordem da listagem é por `OccurredAt` e depois por `Id`. Acontecimentos no mesmo instante (por exemplo, um run e a execução do seu último item) podem aparecer em qualquer ordem entre si.
+- O recorder grava e notifica de forma síncrona dentro do publish, num escopo próprio; não há fila. Se o processo cair entre a operação e a gravação, a entrada se perde (fora de escopo: outbox).
