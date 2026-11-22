@@ -1,24 +1,23 @@
 using Microsoft.Extensions.Primitives;
-using RelayFox.Api.Modules.Webhooks.Domain;
 using RelayFox.Api.Shared.Results;
 
-namespace RelayFox.Api.Modules.Webhooks.Features.CaptureWebhook;
+namespace RelayFox.Api.Shared.Http;
 
-internal static class RawRequestReader
+public static class RawRequestReader
 {
     private const int BufferSize = 16 * 1024;
 
-    public static async Task<Result<CapturedRequest>> ReadAsync(HttpRequest request, string? subPath, int maxBodyBytes, CancellationToken cancellationToken)
+    public static async Task<Result<CapturedRequest>> ReadAsync(HttpRequest request, string? subPath, int maxBodyBytes, Error payloadTooLarge, CancellationToken cancellationToken)
     {
         if (request.ContentLength > maxBodyBytes)
         {
-            return WebhookErrors.PayloadTooLarge(maxBodyBytes);
+            return payloadTooLarge;
         }
 
         var body = await ReadBodyAsync(request.Body, maxBodyBytes, cancellationToken);
         if (body is null)
         {
-            return WebhookErrors.PayloadTooLarge(maxBodyBytes);
+            return payloadTooLarge;
         }
 
         return new CapturedRequest(

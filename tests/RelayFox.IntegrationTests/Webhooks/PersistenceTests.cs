@@ -1,3 +1,4 @@
+using RelayFox.Api.Shared.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using RelayFox.Api.Modules.Webhooks.Domain;

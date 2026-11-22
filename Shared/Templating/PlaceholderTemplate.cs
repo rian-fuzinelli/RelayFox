@@ -106,7 +106,7 @@ public sealed partial class PlaceholderTemplate
         }
 
         var inner = text[(start + 2)..close].Trim(' ');
-        if (!VariableName().IsMatch(inner))
+        if (!PlaceholderName().IsMatch(inner))
         {
             return false;
         }
@@ -130,6 +130,9 @@ public sealed partial class PlaceholderTemplate
 
     [GeneratedRegex("^[A-Za-z_][A-Za-z0-9_.-]{0,99}$")]
     public static partial Regex VariableName();
+
+    [GeneratedRegex(@"^[A-Za-z_][A-Za-z0-9_.-]{0,99}(\.\*)?$")]
+    private static partial Regex PlaceholderName();
 
     private sealed record Segment(string Text, string? VariableName);
 }

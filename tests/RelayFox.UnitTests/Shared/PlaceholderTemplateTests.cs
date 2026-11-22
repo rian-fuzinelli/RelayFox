@@ -82,4 +82,13 @@ public sealed class PlaceholderTemplateTests
     {
         Assert.Same(PlaceholderTemplate.Parse("{{cache.me}}"), PlaceholderTemplate.Parse("{{cache.me}}"));
     }
+
+    [Fact]
+    public void Wildcard_suffix_is_a_placeholder_but_not_a_valid_variable_name()
+    {
+        var render = PlaceholderTemplate.Parse("[{{request.path.*}}] {{a.*b}}").Render(name => name == "request.path.*" ? new TemplateValue("a/b", Secret: false) : null);
+
+        Assert.Equal("[a/b] {{a.*b}}", render.Real);
+        Assert.DoesNotMatch(PlaceholderTemplate.VariableName(), "request.path.*");
+    }
 }
