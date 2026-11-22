@@ -34,3 +34,23 @@ jobs:
       # Integration tests start PostgreSQL and Redis through Testcontainers (Docker is preinstalled on ubuntu-latest).
       - name: Test
         run: dotnet test --solution RelayFox.API.slnx --configuration Release --no-build
+
+  docker-image:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      # Builds the runtime image on every PR/push to catch Dockerfile regressions. Nothing is pushed here.
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: relayfox-api:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

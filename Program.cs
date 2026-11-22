@@ -1,7 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.DataProtection;
-using Microsoft.AspNetCore.HttpOverrides;
 using RelayFox.Api.Modules.Collections;
 using RelayFox.Api.Modules.Environments;
 using RelayFox.Api.Modules.Mocks;
@@ -10,6 +9,7 @@ using RelayFox.Api.Modules.Timeline;
 using RelayFox.Api.Modules.Requests;
 using RelayFox.Api.Modules.Webhooks;
 using RelayFox.Api.Modules.Workspaces;
+using RelayFox.Api.Shared.Hosting;
 using RelayFox.Api.Shared.Messaging;
 using RelayFox.Api.Shared.Persistence;
 
@@ -33,8 +33,8 @@ builder.Services.AddCollectionsModule();
 builder.Services.AddMocksModule();
 builder.Services.AddReplayModule();
 builder.Services.AddTimelineModule();
-builder.Services.Configure<ForwardedHeadersOptions>(options =>
-    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto);
+builder.Services.AddRelayFoxForwardedHeaders(builder.Configuration);
+builder.Services.AddRelayFoxHealthChecks();
 
 var app = builder.Build();
 
@@ -43,8 +43,14 @@ app.UseForwardedHeaders();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+}
+
+if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
+{
     await app.ApplyMigrationsAsync();
 }
+
+app.MapRelayFoxHealthChecks();
 
 app.MapWebhooksModule();
 app.MapWorkspacesModule();
