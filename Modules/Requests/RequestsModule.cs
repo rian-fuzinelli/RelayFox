@@ -1,5 +1,6 @@
 using System.Net;
 using Microsoft.Extensions.Options;
+using RelayFox.Api.Modules.Requests.Contracts;
 using RelayFox.Api.Modules.Requests.Domain;
 using RelayFox.Api.Modules.Requests.Features.ExecuteRequest;
 using RelayFox.Api.Modules.Requests.Features.GetExecution;
@@ -50,6 +51,7 @@ public static class RequestsModule
         services.AddScoped<ExecuteSavedRequestHandler>();
         services.AddScoped<PreviewRequestHandler>();
         services.AddScoped<IWorkspaceUsage, WorkspaceUsageCounter>();
+        services.AddScoped<ISavedRequestCatalog, SavedRequestCatalog>();
 
         return services;
     }

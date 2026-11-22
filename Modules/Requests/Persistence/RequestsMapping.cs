@@ -58,6 +58,7 @@ internal sealed class RequestExecutionConfiguration : IEntityTypeConfiguration<R
         builder.ComplexProperty(execution => execution.Request, RequestsMapping.ConfigureSpec);
         builder.ComplexProperty(execution => execution.Template, RequestsMapping.ConfigureOptionalSpec);
         builder.Property(execution => execution.EnvironmentName).HasMaxLength(100);
+        builder.Property(execution => execution.CollectionName).HasMaxLength(100);
         builder.Property(execution => execution.Outcome)
             .HasConversion(outcome => outcome.ToWire(), wire => ExecutionOutcomeWire.Parse(wire))
             .HasMaxLength(32);
