@@ -27,6 +27,7 @@ public static class WebhooksModule
         services.AddScoped<GetInboxHandler>();
         services.AddScoped<ListEventsHandler>();
         services.AddScoped<GetEventHandler>();
+        services.AddScoped<Contracts.ICapturedEventSource, CapturedEventSource>();
         services.AddSingleton<IInboxNotifier, SignalRInboxNotifier>();
 
         var signalR = services.AddSignalR();
