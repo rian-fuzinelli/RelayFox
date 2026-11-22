@@ -52,6 +52,9 @@ public static class RequestsModule
         services.AddScoped<PreviewRequestHandler>();
         services.AddScoped<IWorkspaceUsage, WorkspaceUsageCounter>();
         services.AddScoped<ISavedRequestCatalog, SavedRequestCatalog>();
+        services.AddScoped<RequestDispatcher>();
+        services.AddScoped<IRequestDispatcher>(provider => provider.GetRequiredService<RequestDispatcher>());
+        services.AddScoped<IExecutionSource>(provider => provider.GetRequiredService<RequestDispatcher>());
 
         return services;
     }
