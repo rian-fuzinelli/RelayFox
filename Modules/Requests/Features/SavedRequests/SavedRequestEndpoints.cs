@@ -16,8 +16,8 @@ internal static class SavedRequestEndpoints
             .WithValidation<SaveRequestBody>()
             .Produces<SavedRequestResponse>(StatusCodes.Status201Created);
 
-        group.MapGet("/", async (string token, ListSavedRequestsHandler handler, CancellationToken cancellationToken) =>
-                (await handler.HandleAsync(token, cancellationToken)).Match(list => TypedResults.Ok(list)))
+        group.MapGet("/", async (string token, bool? unassigned, ListSavedRequestsHandler handler, CancellationToken cancellationToken) =>
+                (await handler.HandleAsync(token, unassigned ?? false, cancellationToken)).Match(list => TypedResults.Ok(list)))
             .WithName("ListSavedRequests")
             .Produces<SavedRequestList>();
 

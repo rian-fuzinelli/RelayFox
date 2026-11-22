@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
+using RelayFox.Api.Modules.Collections;
 using RelayFox.Api.Modules.Environments;
 using RelayFox.Api.Modules.Requests;
 using RelayFox.Api.Modules.Webhooks;
@@ -25,6 +26,7 @@ builder.Services.AddWebhooksModule(builder.Configuration);
 builder.Services.AddWorkspacesModule();
 builder.Services.AddEnvironmentsModule();
 builder.Services.AddRequestsModule();
+builder.Services.AddCollectionsModule();
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto);
 
@@ -42,6 +44,7 @@ app.MapWebhooksModule();
 app.MapWorkspacesModule();
 app.MapEnvironmentsModule();
 app.MapRequestsModule();
+app.MapCollectionsModule();
 
 await app.RunAsync();
 

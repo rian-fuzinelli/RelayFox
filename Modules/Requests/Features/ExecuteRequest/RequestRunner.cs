@@ -1,3 +1,4 @@
+using RelayFox.Api.Modules.Collections.Contracts;
 using RelayFox.Api.Modules.Environments.Contracts;
 using RelayFox.Api.Modules.Requests.Contracts;
 using RelayFox.Api.Modules.Requests.Domain;
@@ -21,9 +22,10 @@ public sealed partial class RequestRunner(
     TimeProvider timeProvider,
     ILogger<RequestRunner> logger)
 {
-    public async Task<Result<PreparedRequest>> PrepareAsync(WorkspaceRef workspace, HttpRequestSpec template, string? environmentName, CancellationToken cancellationToken)
+    public async Task<Result<PreparedRequest>> PrepareAsync(
+        WorkspaceRef workspace, HttpRequestSpec template, string? environmentName, Placement? placement, CancellationToken cancellationToken)
     {
-        var scope = await scopes.GetAsync(workspace.Id, environmentName, cancellationToken);
+        var scope = await scopes.GetAsync(workspace.Id, environmentName, placement?.CollectionId, cancellationToken);
         if (scope.IsFailure)
         {
             return scope.Error;
@@ -33,9 +35,14 @@ public sealed partial class RequestRunner(
     }
 
     public async Task<Result<RequestExecution>> RunAsync(
-        WorkspaceRef workspace, HttpRequestSpec template, Guid? savedRequestId, string? environmentName, CancellationToken cancellationToken)
+        WorkspaceRef workspace,
+        HttpRequestSpec template,
+        Guid? savedRequestId,
+        string? environmentName,
+        Placement? placement,
+        CancellationToken cancellationToken)
     {
-        var prepared = await PrepareAsync(workspace, template, environmentName, cancellationToken);
+        var prepared = await PrepareAsync(workspace, template, environmentName, placement, cancellationToken);
         if (prepared.IsFailure)
         {
             return prepared.Error;
@@ -59,7 +66,9 @@ public sealed partial class RequestRunner(
             resolved.Masked,
             timeProvider.GetUtcNow(),
             resolved.HadPlaceholders ? template : null,
-            prepared.Value.EnvironmentName);
+            prepared.Value.EnvironmentName,
+            placement?.CollectionId,
+            placement?.CollectionName);
         var result = await executor.ExecuteAsync(resolved.Real, cancellationToken);
 
         var redactor = new ExecutionRedactor(resolved);
@@ -90,7 +99,8 @@ public sealed partial class RequestRunner(
                     execution.Response?.StatusCode,
                     execution.DurationMs,
                     execution.StartedAt,
-                    execution.EnvironmentName),
+                    execution.EnvironmentName,
+                    execution.CollectionId),
                 cancellationToken);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)

@@ -10,4 +10,5 @@ public sealed record RequestExecuted(
     int? StatusCode,
     long DurationMs,
     DateTimeOffset StartedAt,
-    string? EnvironmentName);
+    string? EnvironmentName,
+    Guid? CollectionId);

@@ -1,6 +1,6 @@
 # Spec 004 — Collections
 
-**Status:** Rascunho · **Data:** 2026-11-21 · **Constituição:** 1.1.0 · **Módulo:** `Collections` (integra com `Requests` e `Environments`)
+**Status:** Implementada · **Data:** 2026-11-21 · **Constituição:** 1.1.0 · **Módulo:** `Collections` (integra com `Requests` e `Environments`)
 
 ## Contexto
 Com o Request Studio (002) e o Environment Manager (003), um workspace acumula dezenas de requisições salvas numa lista plana, ordenada só por nome. Quem testa várias APIs ou vários fluxos de uma mesma API precisa agrupá-las.

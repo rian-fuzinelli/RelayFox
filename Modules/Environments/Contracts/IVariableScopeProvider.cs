@@ -12,5 +12,5 @@ public sealed record VariableScope(string? EnvironmentName, IReadOnlyDictionary<
 
 public interface IVariableScopeProvider
 {
-    Task<Result<VariableScope>> GetAsync(Guid workspaceId, string? environmentName, CancellationToken cancellationToken);
+    Task<Result<VariableScope>> GetAsync(Guid workspaceId, string? environmentName, Guid? collectionId, CancellationToken cancellationToken);
 }

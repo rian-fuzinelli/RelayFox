@@ -14,7 +14,7 @@ public sealed class ExecuteRequestHandler(IWorkspaceAccess workspaces, RequestRu
             return workspace.Error;
         }
 
-        var execution = await runner.RunAsync(workspace.Value, definition.ToSpec(), savedRequestId: null, environment, cancellationToken);
+        var execution = await runner.RunAsync(workspace.Value, definition.ToSpec(), savedRequestId: null, environment, placement: null, cancellationToken);
         return execution.IsFailure ? execution.Error : execution.Value.ToDetail();
     }
 }

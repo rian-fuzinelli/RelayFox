@@ -78,6 +78,11 @@ Modules/Environments/
 - **Pasta:** a mesma regra, aplicada à subárvore da pasta, mais a recompactação dos irmãos da pasta.
 - **Requisição salva excluída pela API da spec 002:** publica `SavedRequestDeleted`, e o handler do Collections remove a membership e recompacta. Isso é best-effort e idempotente; se falhar, a árvore ignora o órfão.
 
+## Adendos da implementação
+- **Mover requisição entre collections:** a mesma entidade `CollectionItem` é transferida (`ReleaseRequest` na árvore de origem e `AdoptRequest` na de destino, que troca o `CollectionId`). A primeira versão apagava e recriava a linha com a mesma chave, o que fazia o EF falhar de forma intermitente, conforme a ordem das collections.
+- **Contratos de variáveis:** `VariableDto`, `ReplaceVariablesBody`, `VariablesResponse` e o validator foram para `Modules/Environments/Contracts`, para que o Collections valide o corpo com as mesmas regras da spec 003 sem duplicá-las. O `ICollectionVariables` usa esses tipos.
+- **Data Protection nos testes:** o host inicia o key ring antes de a factory aplicar as migrations e registra um erro de "tabela inexistente", recuperado no primeiro uso. Isso não afeta Development (as migrations rodam antes do host).
+
 ## Erros
 | Error | Código | HTTP |
 |---|---|---|

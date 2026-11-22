@@ -6,7 +6,9 @@ public sealed record ExecutionInput(
     HttpRequestSpec Request,
     DateTimeOffset StartedAt,
     HttpRequestSpec? Template = null,
-    string? EnvironmentName = null);
+    string? EnvironmentName = null,
+    Guid? CollectionId = null,
+    string? CollectionName = null);
 
 public sealed class RequestExecution
 {
@@ -26,6 +28,10 @@ public sealed class RequestExecution
     public HttpRequestSpec? Template { get; private set; }
 
     public string? EnvironmentName { get; private set; }
+
+    public Guid? CollectionId { get; private set; }
+
+    public string? CollectionName { get; private set; }
 
     public ExecutionOutcome Outcome { get; private set; }
 
@@ -69,6 +75,8 @@ public sealed class RequestExecution
             Request = input.Request.WithHeaders(masker.Mask(input.Request.Headers)),
             Template = input.Template is null ? null : input.Template.WithHeaders(masker.Mask(input.Template.Headers)),
             EnvironmentName = input.EnvironmentName,
+            CollectionId = input.CollectionId,
+            CollectionName = input.CollectionName,
             Outcome = outcome,
             ErrorMessage = errorMessage,
             Response = response,

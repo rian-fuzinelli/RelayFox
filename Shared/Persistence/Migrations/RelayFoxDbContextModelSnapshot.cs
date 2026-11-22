@@ -42,6 +42,102 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                     b.ToTable("data_protection_keys", (string)null);
                 });
 
+            modelBuilder.Entity("RelayFox.Api.Modules.Collections.Domain.Collection", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("NormalizedName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("WorkspaceId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WorkspaceId", "NormalizedName")
+                        .IsUnique();
+
+                    b.ToTable("collections", "collections");
+                });
+
+            modelBuilder.Entity("RelayFox.Api.Modules.Collections.Domain.CollectionItem", b =>
+                {
+                    b.Property<Guid>("SavedRequestId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CollectionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("FolderId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("WorkspaceId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("SavedRequestId");
+
+                    b.HasIndex("FolderId");
+
+                    b.HasIndex("WorkspaceId");
+
+                    b.HasIndex("CollectionId", "FolderId");
+
+                    b.ToTable("collection_items", "collections");
+                });
+
+            modelBuilder.Entity("RelayFox.Api.Modules.Collections.Domain.Folder", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CollectionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("NormalizedName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<Guid?>("ParentFolderId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ParentFolderId");
+
+                    b.HasIndex("CollectionId", "ParentFolderId", "NormalizedName")
+                        .IsUnique();
+
+                    NpgsqlIndexBuilderExtensions.AreNullsDistinct(b.HasIndex("CollectionId", "ParentFolderId", "NormalizedName"), false);
+
+                    b.ToTable("folders", "collections");
+                });
+
             modelBuilder.Entity("RelayFox.Api.Modules.Environments.Domain.VariableSet", b =>
                 {
                     b.Property<Guid>("Id")
@@ -63,6 +159,9 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<Guid?>("OwnerId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -74,6 +173,11 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("OwnerId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_variable_sets_collection")
+                        .HasFilter("\"Kind\" = 'collection'");
 
                     b.HasIndex("WorkspaceId")
                         .IsUnique()
@@ -92,6 +196,13 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CollectionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CollectionName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<long>("DurationMs")
                         .HasColumnType("bigint");
@@ -430,6 +541,34 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("workspaces", "workspaces");
+                });
+
+            modelBuilder.Entity("RelayFox.Api.Modules.Collections.Domain.CollectionItem", b =>
+                {
+                    b.HasOne("RelayFox.Api.Modules.Collections.Domain.Collection", null)
+                        .WithMany()
+                        .HasForeignKey("CollectionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RelayFox.Api.Modules.Collections.Domain.Folder", null)
+                        .WithMany()
+                        .HasForeignKey("FolderId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("RelayFox.Api.Modules.Collections.Domain.Folder", b =>
+                {
+                    b.HasOne("RelayFox.Api.Modules.Collections.Domain.Collection", null)
+                        .WithMany()
+                        .HasForeignKey("CollectionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RelayFox.Api.Modules.Collections.Domain.Folder", null)
+                        .WithMany()
+                        .HasForeignKey("ParentFolderId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("RelayFox.Api.Modules.Webhooks.Domain.CapturedEvent", b =>

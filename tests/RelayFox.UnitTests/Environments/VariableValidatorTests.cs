@@ -1,3 +1,4 @@
+using RelayFox.Api.Modules.Environments.Contracts;
 using RelayFox.Api.Modules.Environments.Features;
 
 namespace RelayFox.UnitTests.Environments;
