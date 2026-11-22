@@ -8,7 +8,15 @@ docker run -d --name relayfox-pg -e POSTGRES_PASSWORD=postgres -p 5432:5432 post
 docker run -d --name relayfox-redis -p 6379:6379 redis:7-alpine
 dotnet run --launch-profile http
 ```
-Em Development, as migrations são aplicadas no startup. As connection strings ficam em `appsettings.Development.json`.
+Em Development, as migrations são aplicadas no startup. As connection strings ficam em `appsettings.Development.json`, **sem senha**: configure a do PostgreSQL local com `dotnet user-secrets` (o `UserSecretsId` já está no `RelayFox.API.csproj`):
+
+```powershell
+dotnet user-secrets set "ConnectionStrings:Postgres" "Host=localhost;Port=5432;Database=relayfox;Username=postgres;Password=postgres"
+```
+
+Os user-secrets ficam fora do repositório (`%APPDATA%\Microsoft\UserSecrets`) e são carregados apenas em Development.
+
+CORS (`Cors:AllowedOrigins`, vazio por padrão = sem cross-origin) e rate limiting por IP (`RateLimiting:Public` para `/in/*` e `/mock/*`, `RateLimiting:Api` para `/api/*`; 429 com ProblemDetails) são configuráveis em `appsettings.json`.
 
 ## Fluxo manual
 ```powershell
