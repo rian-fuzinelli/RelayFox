@@ -288,6 +288,8 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ReceivedAt");
+
                     b.HasIndex("MockServerId", "ReceivedAt", "Id")
                         .IsDescending(false, true, true);
 
@@ -440,6 +442,8 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("StartedAt");
+
                     b.HasIndex("CollectionId", "StartedAt", "Id")
                         .IsDescending(false, true, true);
 
@@ -555,6 +559,8 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt");
 
                     b.HasIndex("WorkspaceId", "CreatedAt", "Id")
                         .IsDescending(false, true, true);
@@ -731,6 +737,8 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("StartedAt");
+
                     b.HasIndex("WorkspaceId", "StartedAt", "Id")
                         .IsDescending(false, true, true);
 
@@ -864,6 +872,8 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("OccurredAt");
+
                     b.HasIndex("Kind", "SourceId")
                         .IsUnique();
 
@@ -954,6 +964,8 @@ namespace RelayFox.Api.Shared.Persistence.Migrations
                         .HasColumnType("character varying(64)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ExpiresAt");
 
                     b.HasIndex("Token")
                         .IsUnique();

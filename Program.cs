@@ -12,6 +12,7 @@ using RelayFox.Api.Modules.Webhooks;
 using RelayFox.Api.Modules.Workspaces;
 using RelayFox.Api.Shared.Messaging;
 using RelayFox.Api.Shared.Persistence;
+using RelayFox.Api.Shared.Retention;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +34,7 @@ builder.Services.AddCollectionsModule();
 builder.Services.AddMocksModule();
 builder.Services.AddReplayModule();
 builder.Services.AddTimelineModule();
+builder.Services.AddRetention(builder.Configuration);
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto);
 

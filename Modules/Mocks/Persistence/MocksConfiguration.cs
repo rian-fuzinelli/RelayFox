@@ -53,6 +53,7 @@ internal sealed class MockCallConfiguration : IEntityTypeConfiguration<MockCall>
         builder.Property(call => call.Id).ValueGeneratedNever();
         builder.HasOne<MockServer>().WithMany().HasForeignKey(call => call.MockServerId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(call => new { call.MockServerId, call.ReceivedAt, call.Id }).IsDescending(false, true, true);
+        builder.HasIndex(call => call.ReceivedAt);
 
         builder.Property(call => call.Method).HasMaxLength(16).IsRequired();
         builder.Property(call => call.Path).HasMaxLength(2048).IsRequired();

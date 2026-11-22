@@ -16,6 +16,7 @@ public static class TimelineModule
 {
     public static IServiceCollection AddTimelineModule(this IServiceCollection services)
     {
+        services.AddScoped<RelayFox.Api.Shared.Retention.IRetentionTask, RelayFox.Api.Modules.Timeline.Persistence.TimelineRetentionTask>();
         services.AddSingleton<ITimelineNotifier, SignalRTimelineNotifier>();
         services.AddSingleton<TimelineRecorder>();
         services.AddSingleton<TimelineEventHandlers>();

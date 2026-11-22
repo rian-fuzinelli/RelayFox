@@ -16,6 +16,7 @@ public static class WebhooksModule
 
     public static IServiceCollection AddWebhooksModule(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddScoped<RelayFox.Api.Shared.Retention.IRetentionTask, RelayFox.Api.Modules.Webhooks.Persistence.WebhooksRetentionTask>();
         services.AddOptions<WebhookInboxOptions>()
             .BindConfiguration(WebhookInboxOptions.SectionName)
             .ValidateDataAnnotations()

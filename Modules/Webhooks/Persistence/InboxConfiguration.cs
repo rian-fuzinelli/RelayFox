@@ -20,5 +20,6 @@ internal sealed class InboxConfiguration : IEntityTypeConfiguration<Inbox>
 
         builder.Property(inbox => inbox.CreatedAt).IsRequired();
         builder.Property(inbox => inbox.ExpiresAt).IsRequired();
+        builder.HasIndex(inbox => inbox.ExpiresAt);
     }
 }
