@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using RelayFox.Api.Modules.Collections;
 using RelayFox.Api.Modules.Environments;
+using RelayFox.Api.Modules.Identity;
 using RelayFox.Api.Modules.Mocks;
 using RelayFox.Api.Modules.Replay;
 using RelayFox.Api.Modules.Timeline;
@@ -26,6 +27,7 @@ builder.Services.AddDataProtection()
     .SetApplicationName("RelayFox")
     .PersistKeysToDbContext<RelayFoxDbContext>();
 builder.Services.AddWebhooksModule(builder.Configuration);
+builder.Services.AddIdentityModule();
 builder.Services.AddWorkspacesModule();
 builder.Services.AddEnvironmentsModule();
 builder.Services.AddRequestsModule();
@@ -39,6 +41,9 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 var app = builder.Build();
 
 app.UseForwardedHeaders();
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseWorkspaceCredentials();
 
 if (app.Environment.IsDevelopment())
 {
@@ -47,6 +52,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapWebhooksModule();
+app.MapIdentityModule();
 app.MapWorkspacesModule();
 app.MapEnvironmentsModule();
 app.MapRequestsModule();

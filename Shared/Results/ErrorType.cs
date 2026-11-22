@@ -8,4 +8,6 @@ public enum ErrorType
     Conflict,
     Gone,
     PayloadTooLarge,
+    Unauthorized,
+    Forbidden,
 }

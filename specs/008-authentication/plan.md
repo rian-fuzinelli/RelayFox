@@ -48,3 +48,9 @@
 
 ## Constitution Check (depois do design)
 Sem violações.
+
+## Notas da implementação
+- Um middleware (`UseWorkspaceCredentials`) devolve 401 para chamadas anônimas a `/api/workspaces/{token}/...` **antes** dos filtros de validação. Sem ele, um anônimo receberia 400 de validação e poderia descobrir o formato das rotas. O teste de varredura de rotas encontrou isso.
+- A mesma varredura encontrou um bug antigo: o `RequestDefinitionValidator` lançava `ArgumentNullException` (500) com `url` ausente. Corrigido em `HttpRequestRules`, que agora aceita `null`.
+- O `RelayFox.API.csproj` passou a excluir `.claude/**` da compilação, porque os worktrees das sessões paralelas ficam dentro do repositório.
+- A listagem de membros ordena o dono primeiro, depois por data de entrada e por id, para não depender de empate de horário.

@@ -84,8 +84,8 @@ public sealed class TimelineTests(RelayFoxApiFactory factory, TargetServer targe
 
         await using (var scope = factory.Services.CreateAsyncScope())
         {
-            var resolved = await scope.ServiceProvider.GetRequiredService<IWorkspaceAccess>().ResolveAsync(workspace.Token, Ct);
-            await scope.ServiceProvider.GetRequiredService<IIntegrationEventPublisher>().PublishAsync(duplicate with { WorkspaceId = resolved.Value.Id }, Ct);
+            var workspaceId = await factory.WorkspaceIdAsync(workspace.Token);
+            await scope.ServiceProvider.GetRequiredService<IIntegrationEventPublisher>().PublishAsync(duplicate with { WorkspaceId = workspaceId }, Ct);
         }
 
         Assert.Single((await _client.TimelineAsync(workspace.Token)).Items);
@@ -289,7 +289,7 @@ public sealed class TimelineTests(RelayFoxApiFactory factory, TargetServer targe
         var workspace = await _client.CreateWorkspaceAsync();
         await using (var scope = factory.Services.CreateAsyncScope())
         {
-            var workspaceId = (await scope.ServiceProvider.GetRequiredService<IWorkspaceAccess>().ResolveAsync(workspace.Token, Ct)).Value.Id;
+            var workspaceId = await factory.WorkspaceIdAsync(workspace.Token);
             var db = scope.ServiceProvider.GetRequiredService<RelayFoxDbContext>();
             var start = factory.Time.GetUtcNow().AddDays(-10);
             var kinds = Enum.GetValues<EntryKind>();

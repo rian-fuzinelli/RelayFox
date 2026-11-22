@@ -1,6 +1,6 @@
 # Spec 008 — Autenticação, membros e chaves de API
 
-**Status:** Rascunho · **Data:** 2026-11-22 · **Constituição:** 1.1.0 · **Módulos:** `Identity` (novo) e `Workspaces`
+**Status:** Implementada · **Data:** 2026-11-22 · **Constituição:** 1.1.0 · **Módulos:** `Identity` (novo) e `Workspaces`
 
 ## Contexto
 Hoje, quem conhece o token de um workspace tem acesso total a ele: o token na URL é a credencial. Isso basta para uso local, mas não para um produto compartilhado. Esta spec introduz:

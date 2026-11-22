@@ -8,7 +8,7 @@ public static class HttpRequestRules
 {
     private const string HeaderSeparators = "()<>@,;:\\\"/[]?={}";
 
-    public static bool IsAbsoluteHttpUrl(string url) =>
+    public static bool IsAbsoluteHttpUrl(string? url) =>
         Uri.TryCreate(url, UriKind.Absolute, out var uri)
         && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
         && !string.IsNullOrEmpty(uri.Host);
@@ -16,7 +16,7 @@ public static class HttpRequestRules
     public static bool IsValidHeaderName(string name) =>
         name.Length > 0 && name.All(character => character > 32 && character < 127 && !HeaderSeparators.Contains(character));
 
-    public static bool IsTemplate(string text) => PlaceholderTemplate.Parse(text).HasPlaceholders;
+    public static bool IsTemplate(string? text) => text is not null && PlaceholderTemplate.Parse(text).HasPlaceholders;
 
     public static Result ValidateResolved(HttpRequestSpec spec)
     {
