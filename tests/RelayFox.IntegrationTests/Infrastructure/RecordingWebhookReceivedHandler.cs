@@ -26,3 +26,14 @@ public sealed class RecordingRequestExecutedHandler : IIntegrationEventHandler<R
         return Task.CompletedTask;
     }
 }
+
+public sealed class RecordingHandler<TEvent> : IIntegrationEventHandler<TEvent>
+{
+    public ConcurrentQueue<TEvent> Received { get; } = new();
+
+    public Task HandleAsync(TEvent integrationEvent, CancellationToken cancellationToken)
+    {
+        Received.Enqueue(integrationEvent);
+        return Task.CompletedTask;
+    }
+}

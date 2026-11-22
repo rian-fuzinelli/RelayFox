@@ -47,6 +47,32 @@ internal sealed class VariableScopeProvider(RelayFoxDbContext db, SecretProtecto
         return new VariableScope(environment?.Name, merged);
     }
 
+    public async Task<VariableScope> GetPublicAsync(Guid workspaceId, string? environmentName, CancellationToken cancellationToken)
+    {
+        var normalized = environmentName is null ? null : VariableSet.Normalize(environmentName);
+        var sets = await db.Set<VariableSet>()
+            .AsNoTracking()
+            .Where(s => s.WorkspaceId == workspaceId
+                && (s.Kind == VariableSetKind.Global || (s.Kind == VariableSetKind.Environment && s.NormalizedName == normalized)))
+            .ToListAsync(cancellationToken);
+
+        var environment = sets.SingleOrDefault(s => s.Kind == VariableSetKind.Environment);
+        var merged = new Dictionary<string, ScopedVariable>(StringComparer.OrdinalIgnoreCase);
+        var layers = sets.Where(s => s.Kind == VariableSetKind.Global).SelectMany(s => s.Variables).Concat(environment?.Variables ?? []);
+        foreach (var variable in layers)
+        {
+            if (variable.Secret)
+            {
+                merged.Remove(variable.Name);
+                continue;
+            }
+
+            merged[variable.Name] = new ScopedVariable(variable.Value, Secret: false);
+        }
+
+        return new VariableScope(environment?.Name, merged);
+    }
+
     private Result<ScopedVariable> Reveal(Variable variable)
     {
         if (!variable.Secret)

@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Time.Testing;
+using RelayFox.Api.Modules.Mocks.Contracts;
 using RelayFox.Api.Modules.Requests.Contracts;
 using RelayFox.Api.Modules.Webhooks.Contracts;
 using RelayFox.Api.Modules.Webhooks.Domain;
@@ -30,6 +31,8 @@ public sealed class RelayFoxApiFactory : WebApplicationFactory<Program>, IAsyncL
     public RecordingWebhookReceivedHandler WebhookReceivedHandler { get; } = new();
 
     public RecordingRequestExecutedHandler RequestExecutedHandler { get; } = new();
+
+    public RecordingHandler<MockCallReceived> MockCallHandler { get; } = new();
 
     public async ValueTask InitializeAsync()
     {
@@ -81,6 +84,7 @@ public sealed class RelayFoxApiFactory : WebApplicationFactory<Program>, IAsyncL
             services.AddSingleton<TimeProvider>(Time);
             services.AddSingleton<IIntegrationEventHandler<WebhookReceived>>(WebhookReceivedHandler);
             services.AddSingleton<IIntegrationEventHandler<RequestExecuted>>(RequestExecutedHandler);
+            services.AddSingleton<IIntegrationEventHandler<MockCallReceived>>(MockCallHandler);
         });
     }
 }

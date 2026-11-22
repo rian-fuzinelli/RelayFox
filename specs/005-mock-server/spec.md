@@ -1,6 +1,6 @@
 # Spec 005 — Mock Server
 
-**Status:** Rascunho · **Data:** 2026-11-21 · **Constituição:** 1.1.0 · **Módulo:** `Mocks`
+**Status:** Implementada · **Data:** 2026-11-21 · **Constituição:** 1.1.0 · **Módulo:** `Mocks`
 
 ## Contexto
 Quem integra com uma API que ainda não existe, que é instável ou que cobra por chamada precisa de um substituto que responda o que ele quiser, na hora que quiser. O **Mock Server** permite criar, dentro de um workspace, um ou mais **mock servers**, cada um com uma URL pública própria (`/mock/{token}/…`) e um conjunto de **regras**. Cada regra casa método e rota (com parâmetros, como `/orders/{id}`, e curinga) e, opcionalmente, headers e query. Ela responde com status, headers e body configurados.

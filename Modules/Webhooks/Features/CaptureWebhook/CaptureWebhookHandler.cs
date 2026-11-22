@@ -3,6 +3,7 @@ using RelayFox.Api.Modules.Webhooks.Contracts;
 using RelayFox.Api.Modules.Webhooks.Domain;
 using RelayFox.Api.Modules.Webhooks.Options;
 using RelayFox.Api.Modules.Webhooks.Realtime;
+using RelayFox.Api.Shared.Http;
 using RelayFox.Api.Shared.Messaging;
 using RelayFox.Api.Shared.Persistence;
 using RelayFox.Api.Shared.Results;
@@ -33,7 +34,7 @@ public sealed partial class CaptureWebhookHandler(
             return active.Error;
         }
 
-        var captured = await RawRequestReader.ReadAsync(request, subPath, options.Value.MaxBodyBytes, cancellationToken);
+        var captured = await RawRequestReader.ReadAsync(request, subPath, options.Value.MaxBodyBytes, WebhookErrors.PayloadTooLarge(options.Value.MaxBodyBytes), cancellationToken);
         if (captured.IsFailure)
         {
             return captured.Error;
