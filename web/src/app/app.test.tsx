@@ -8,7 +8,7 @@ import { authResponse, http, HttpResponse, myWorkspaces, server, signIn, workspa
 
 describe("authentication", () => {
   it("sends signed-out users to the login page", async () => {
-    renderApp("/");
+    renderApp("/app");
     expect(await screen.findByRole("heading", { name: "Entrar no RelayFox" })).toBeInTheDocument();
   });
 
@@ -21,7 +21,7 @@ describe("authentication", () => {
       }),
       myWorkspaces,
     );
-    const { user } = renderApp("/");
+    const { user } = renderApp("/app");
 
     await user.type(await screen.findByLabelText("E-mail"), "dev@relayfox.test");
     await user.type(screen.getByLabelText("Senha"), "correct-horse-battery");
@@ -109,7 +109,7 @@ describe("workspaces", () => {
         HttpResponse.json({ token: workspaceToken, createdAt: "2026-11-23T00:00:00Z", savedRequestCount: 3, executionCount: 7 }),
       ),
     );
-    const { user } = renderApp("/");
+    const { user } = renderApp("/app");
 
     expect(await screen.findByText("Nenhum workspace ainda")).toBeInTheDocument();
     const [createButton] = screen.getAllByRole("button", { name: /Novo workspace/ });

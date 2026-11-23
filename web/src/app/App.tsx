@@ -5,6 +5,7 @@ import { AuthPage } from "@/auth/AuthPage";
 import { features } from "@/features/registry";
 import { WorkspaceScope } from "@/workspaces/workspace";
 import { WorkspacesPage } from "@/workspaces/WorkspacesPage";
+import { LandingPage } from "@/landing/LandingPage";
 import { WorkspaceLayout } from "./Layout";
 
 export function createQueryClient() {
@@ -22,7 +23,8 @@ export function AppRoutes() {
     <Routes>
       <Route path="/login" element={<AuthPage mode="login" />} />
       <Route path="/register" element={<AuthPage mode="register" />} />
-      <Route path="/" element={<RequireAuth><WorkspacesPage /></RequireAuth>} />
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/app" element={<RequireAuth><WorkspacesPage /></RequireAuth>} />
       <Route
         path="/w/:token"
         element={
