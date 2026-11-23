@@ -35,7 +35,7 @@ export function MembersSection() {
     onSuccess: async (_data, userId) => {
       if (userId === me) {
         await queryClient.invalidateQueries({ queryKey: ["workspaces"] });
-        void navigate("/", { replace: true });
+        void navigate("/app", { replace: true });
         return;
       }
       await queryClient.invalidateQueries({ queryKey: membersKey });

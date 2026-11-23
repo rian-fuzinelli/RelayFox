@@ -19,7 +19,7 @@ export function WorkspaceLayout() {
   return (
     <div className="flex h-full">
       <aside className="flex w-56 shrink-0 flex-col border-r border-border bg-surface">
-        <Link to="/" className="flex items-center gap-2 px-4 py-4 font-semibold">
+        <Link to="/app" className="flex items-center gap-2 px-4 py-4 font-semibold">
           <span aria-hidden>🦊</span> RelayFox
         </Link>
         <p className="px-4 pb-3 font-mono text-xs text-fg-muted" title={token}>

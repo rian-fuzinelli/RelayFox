@@ -40,7 +40,7 @@ export function WorkspaceScope({ children }: { children: ReactNode }) {
 
   const workspace = workspaces.data.find((item) => item.token === token);
   if (!workspace) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/app" replace />;
   }
 
   return <WorkspaceContext.Provider value={{ token: workspace.token, role: workspace.role }}>{children}</WorkspaceContext.Provider>;
