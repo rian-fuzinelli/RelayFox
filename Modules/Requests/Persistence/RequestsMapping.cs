@@ -54,6 +54,7 @@ internal sealed class RequestExecutionConfiguration : IEntityTypeConfiguration<R
         builder.Property(execution => execution.Id).ValueGeneratedNever();
         builder.HasIndex(execution => new { execution.WorkspaceId, execution.StartedAt, execution.Id })
             .IsDescending(false, true, true);
+        builder.HasIndex(execution => execution.StartedAt);
 
         builder.ComplexProperty(execution => execution.Request, RequestsMapping.ConfigureSpec);
         builder.ComplexProperty(execution => execution.Template, RequestsMapping.ConfigureOptionalSpec);
