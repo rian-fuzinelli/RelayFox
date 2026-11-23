@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.DataProtection;
 using RelayFox.Api.Modules.Collections;
 using RelayFox.Api.Modules.Environments;
+using RelayFox.Api.Modules.Identity;
 using RelayFox.Api.Modules.Mocks;
 using RelayFox.Api.Modules.Replay;
 using RelayFox.Api.Modules.Timeline;
@@ -28,6 +29,7 @@ builder.Services.AddDataProtection()
     .SetApplicationName("RelayFox")
     .PersistKeysToDbContext<RelayFoxDbContext>();
 builder.Services.AddWebhooksModule(builder.Configuration);
+builder.Services.AddIdentityModule();
 builder.Services.AddWorkspacesModule();
 builder.Services.AddEnvironmentsModule();
 builder.Services.AddRequestsModule();
@@ -45,6 +47,9 @@ var app = builder.Build();
 
 app.UseForwardedHeaders();
 app.UseSecurityHardening();
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseWorkspaceCredentials();
 
 if (app.Environment.IsDevelopment())
 {
@@ -59,6 +64,7 @@ if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Databas
 app.MapRelayFoxHealthChecks();
 
 app.MapWebhooksModule();
+app.MapIdentityModule();
 app.MapWorkspacesModule();
 app.MapEnvironmentsModule();
 app.MapRequestsModule();

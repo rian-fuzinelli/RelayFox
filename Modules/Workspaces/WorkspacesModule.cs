@@ -10,6 +10,7 @@ public static class WorkspacesModule
         services.AddScoped<IWorkspaceAccess, WorkspaceAccess>();
         services.AddScoped<CreateWorkspaceHandler>();
         services.AddScoped<GetWorkspaceHandler>();
+        services.AddScoped<MembershipHandler>();
         return services;
     }
 
@@ -17,6 +18,7 @@ public static class WorkspacesModule
     {
         endpoints.MapCreateWorkspace();
         endpoints.MapGetWorkspace();
+        endpoints.MapMembership();
         return endpoints;
     }
 }

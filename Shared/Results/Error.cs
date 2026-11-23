@@ -16,6 +16,10 @@ public sealed record Error(string Code, string Description, ErrorType Type, IRea
 
     public static Error PayloadTooLarge(string code, string description) => new(code, description, ErrorType.PayloadTooLarge);
 
+    public static Error Unauthorized(string code, string description) => new(code, description, ErrorType.Unauthorized);
+
+    public static Error Forbidden(string code, string description) => new(code, description, ErrorType.Forbidden);
+
     public Error WithMetadata(string key, object? value) =>
         this with { Metadata = new Dictionary<string, object?>(Metadata ?? new Dictionary<string, object?>()) { [key] = value } };
 }
