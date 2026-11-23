@@ -79,6 +79,8 @@ public sealed class RelayFoxApiFactory : WebApplicationFactory<Program>, IAsyncL
         builder.UseEnvironment("Testing");
         builder.UseSetting("ConnectionStrings:Postgres", _postgres.GetConnectionString());
         builder.UseSetting("ConnectionStrings:Redis", _redis.GetConnectionString());
+        // The retention timer stays off in tests; RetentionTests run purges explicitly.
+        builder.UseSetting("Retention:Enabled", "false");
         builder.UseSetting("Webhooks:PublicBaseUrl", PublicBaseUrl);
         builder.UseSetting("Webhooks:MaxBodyBytes", MaxBodyBytes.ToString(CultureInfo.InvariantCulture));
         builder.UseSetting("Requests:Outbound:AllowedNetworks:0", "127.0.0.1/32");

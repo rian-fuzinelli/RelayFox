@@ -9,6 +9,7 @@ public static class ReplayModule
 {
     public static IServiceCollection AddReplayModule(this IServiceCollection services)
     {
+        services.AddScoped<RelayFox.Api.Shared.Retention.IRetentionTask, RelayFox.Api.Modules.Replay.Persistence.ReplayRetentionTask>();
         services.AddScoped<ReplayHandler>();
         return services;
     }
