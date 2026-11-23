@@ -1142,6 +1142,7 @@ export interface components {
         };
         GetInboxResponse: {
             token: string;
+            url: string;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -1183,6 +1184,7 @@ export interface components {
             /** Format: uuid */
             inboxId: string;
             inboxToken: string;
+            url: string;
             /** Format: date-time */
             linkedAt: string;
             /** Format: date-time */

@@ -5956,6 +5956,7 @@
       "GetInboxResponse": {
         "required": [
           "token",
+          "url",
           "createdAt",
           "expiresAt",
           "isExpired",
@@ -5964,6 +5965,9 @@
         "type": "object",
         "properties": {
           "token": {
+            "type": "string"
+          },
+          "url": {
             "type": "string"
           },
           "createdAt": {
@@ -6102,6 +6106,7 @@
         "required": [
           "inboxId",
           "inboxToken",
+          "url",
           "linkedAt",
           "expiresAt"
         ],
@@ -6112,6 +6117,9 @@
             "format": "uuid"
           },
           "inboxToken": {
+            "type": "string"
+          },
+          "url": {
             "type": "string"
           },
           "linkedAt": {
