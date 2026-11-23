@@ -33,13 +33,18 @@ public sealed class TimelineHubClient : IAsyncDisposable
 
     public HubConnection Connection { get; }
 
-    public static async Task<TimelineHubClient> ConnectAsync(RelayFoxApiFactory factory)
+    public static async Task<TimelineHubClient> ConnectAsync(RelayFoxApiFactory factory, string? accessToken = null, bool anonymous = false)
     {
+        var token = anonymous ? null : accessToken ?? factory.AccessToken;
         var connection = new HubConnectionBuilder()
             .WithUrl(new Uri(factory.Server.BaseAddress, TimelineHub.Route), options =>
             {
                 options.Transports = HttpTransportType.LongPolling;
                 options.HttpMessageHandlerFactory = _ => factory.Server.CreateHandler();
+                if (token is not null)
+                {
+                    options.AccessTokenProvider = () => Task.FromResult<string?>(token);
+                }
             })
             .Build();
         await connection.StartAsync(TestContext.Current.CancellationToken);

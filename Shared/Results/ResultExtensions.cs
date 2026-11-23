@@ -30,6 +30,8 @@ public static class ResultExtensions
         ErrorType.Conflict => StatusCodes.Status409Conflict,
         ErrorType.Gone => StatusCodes.Status410Gone,
         ErrorType.PayloadTooLarge => StatusCodes.Status413PayloadTooLarge,
+        ErrorType.Unauthorized => StatusCodes.Status401Unauthorized,
+        ErrorType.Forbidden => StatusCodes.Status403Forbidden,
         _ => StatusCodes.Status500InternalServerError,
     };
 
@@ -40,6 +42,8 @@ public static class ResultExtensions
         ErrorType.Conflict => "Conflict",
         ErrorType.Gone => "Gone",
         ErrorType.PayloadTooLarge => "Payload Too Large",
+        ErrorType.Unauthorized => "Unauthorized",
+        ErrorType.Forbidden => "Forbidden",
         _ => "Internal Server Error",
     };
 }

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.SignalR;
+using RelayFox.Api.Modules.Identity.Contracts;
 using RelayFox.Api.Modules.Timeline.Features;
 using RelayFox.Api.Modules.Workspaces.Contracts;
 
@@ -13,7 +14,7 @@ public sealed class TimelineHub(IWorkspaceAccess workspaces) : Hub
 
     public async Task Subscribe(string workspaceToken)
     {
-        var workspace = await workspaces.ResolveAsync(workspaceToken, Context.ConnectionAborted);
+        var workspace = await workspaces.ResolveAsync(workspaceToken, CallerOf(Context), Context.ConnectionAborted);
         if (workspace.IsFailure)
         {
             throw new HubException("workspace_not_found");
@@ -22,9 +23,11 @@ public sealed class TimelineHub(IWorkspaceAccess workspaces) : Hub
         await Groups.AddToGroupAsync(Context.ConnectionId, GroupFor(workspace.Value.Id), Context.ConnectionAborted);
     }
 
+    private static Caller CallerOf(HubCallerContext context) => Caller.From(context.User, context.GetHttpContext());
+
     public async Task Unsubscribe(string workspaceToken)
     {
-        var workspace = await workspaces.ResolveAsync(workspaceToken, Context.ConnectionAborted);
+        var workspace = await workspaces.ResolveAsync(workspaceToken, CallerOf(Context), Context.ConnectionAborted);
         if (workspace.IsSuccess)
         {
             await Groups.RemoveFromGroupAsync(Context.ConnectionId, GroupFor(workspace.Value.Id), Context.ConnectionAborted);

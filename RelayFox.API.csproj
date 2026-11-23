@@ -8,10 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="tests/**;specs/**" />
-    <Content Remove="tests/**;specs/**" />
-    <None Remove="tests/**;specs/**" />
-    <EmbeddedResource Remove="tests/**;specs/**" />
+    <Compile Remove="tests/**;specs/**;.claude/**" />
+    <Content Remove="tests/**;specs/**;.claude/**" />
+    <None Remove="tests/**;specs/**;.claude/**" />
+    <EmbeddedResource Remove="tests/**;specs/**;.claude/**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -21,6 +21,7 @@
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
     <PackageReference Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" />
   </ItemGroup>
 

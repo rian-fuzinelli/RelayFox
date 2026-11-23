@@ -186,7 +186,7 @@ public sealed class MockManagementTests(RelayFoxApiFactory factory)
 
         await using var scope = factory.Services.CreateAsyncScope();
         var provider = scope.ServiceProvider.GetRequiredService<IVariableScopeProvider>();
-        var workspaceId = (await scope.ServiceProvider.GetRequiredService<RelayFox.Api.Modules.Workspaces.Contracts.IWorkspaceAccess>().ResolveAsync(workspace.Token, Ct)).Value.Id;
+        var workspaceId = await factory.WorkspaceIdAsync(workspace.Token);
 
         var staging = await provider.GetPublicAsync(workspaceId, "STAGING", Ct);
         var missing = await provider.GetPublicAsync(workspaceId, "nope", Ct);

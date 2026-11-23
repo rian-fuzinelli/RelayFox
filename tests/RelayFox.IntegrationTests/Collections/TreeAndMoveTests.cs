@@ -147,7 +147,7 @@ public sealed class TreeAndMoveTests(RelayFoxApiFactory factory)
     private async Task SeedBigTreeAsync(string token, Guid collectionId, int folders, int requests)
     {
         await using var scope = factory.Services.CreateAsyncScope();
-        var workspaceId = (await scope.ServiceProvider.GetRequiredService<IWorkspaceAccess>().ResolveAsync(token, TestContext.Current.CancellationToken)).Value.Id;
+        var workspaceId = await factory.WorkspaceIdAsync(token);
         var db = scope.ServiceProvider.GetRequiredService<RelayFoxDbContext>();
         var tree = new CollectionTree(collectionId, workspaceId, [], []);
         var folderIds = Enumerable.Range(0, folders).Select(i => tree.AddFolder($"folder{i}", null, null, factory.Time).Value.Id).ToList();
