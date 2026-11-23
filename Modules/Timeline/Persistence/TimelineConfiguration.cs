@@ -22,6 +22,7 @@ internal sealed class TimelineEntryConfiguration : IEntityTypeConfiguration<Time
         builder.HasIndex(entry => new { entry.Kind, entry.SourceId }).IsUnique();
         builder.HasIndex(entry => new { entry.WorkspaceId, entry.OccurredAt, entry.Id }).IsDescending(false, true, true);
         builder.HasIndex(entry => new { entry.WorkspaceId, entry.Kind, entry.OccurredAt, entry.Id }).IsDescending(false, false, true, true);
+        builder.HasIndex(entry => entry.OccurredAt);
         builder.Property(entry => entry.InboxToken).HasMaxLength(64);
         builder.Property(entry => entry.Summary).HasJsonConversion();
         builder.HasMany(entry => entry.Links).WithOne().HasForeignKey(link => link.EntryId).OnDelete(DeleteBehavior.Cascade);

@@ -16,6 +16,7 @@ public static class RequestsModule
 {
     public static IServiceCollection AddRequestsModule(this IServiceCollection services)
     {
+        services.AddScoped<RelayFox.Api.Shared.Retention.IRetentionTask, RelayFox.Api.Modules.Requests.Persistence.RequestsRetentionTask>();
         services.AddOptions<OutboundHttpOptions>()
             .BindConfiguration(OutboundHttpOptions.SectionName)
             .ValidateDataAnnotations()
