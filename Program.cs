@@ -13,6 +13,7 @@ using RelayFox.Api.Modules.Workspaces;
 using RelayFox.Api.Shared.Messaging;
 using RelayFox.Api.Shared.Persistence;
 using RelayFox.Api.Shared.Retention;
+using RelayFox.Api.Shared.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,9 +39,12 @@ builder.Services.AddRetention(builder.Configuration);
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto);
 
+builder.Services.AddSecurityHardening(builder.Configuration);
+
 var app = builder.Build();
 
 app.UseForwardedHeaders();
+app.UseSecurityHardening();
 
 if (app.Environment.IsDevelopment())
 {
