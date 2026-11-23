@@ -27,6 +27,7 @@ public sealed class RelayFoxApiFactory : WebApplicationFactory<Program>, IAsyncL
     public const string PublicBaseUrl = "https://relayfox.test";
     public const int MaxBodyBytes = 64 * 1024;
     public const int MaxResponseBodyBytes = 64 * 1024;
+    public const string AllowedOrigin = "https://app.relayfox.test";
 
     private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:17-alpine").Build();
     private readonly RedisContainer _redis = new RedisBuilder("redis:7-alpine").Build();
@@ -136,12 +137,17 @@ public sealed class RelayFoxApiFactory : WebApplicationFactory<Program>, IAsyncL
         builder.UseEnvironment("Testing");
         builder.UseSetting("ConnectionStrings:Postgres", _postgres.GetConnectionString());
         builder.UseSetting("ConnectionStrings:Redis", _redis.GetConnectionString());
+        // The retention timer stays off in tests; RetentionTests run purges explicitly.
+        builder.UseSetting("Retention:Enabled", "false");
         builder.UseSetting("Webhooks:PublicBaseUrl", PublicBaseUrl);
         builder.UseSetting("Auth:SigningKey", _signingKey);
         builder.UseSetting("Auth:AccessTokenMinutes", "5256000");
         builder.UseSetting("Webhooks:MaxBodyBytes", MaxBodyBytes.ToString(CultureInfo.InvariantCulture));
         builder.UseSetting("Requests:Outbound:AllowedNetworks:0", "127.0.0.1/32");
         builder.UseSetting("Requests:Outbound:MaxResponseBodyBytes", MaxResponseBodyBytes.ToString(CultureInfo.InvariantCulture));
+        builder.UseSetting("RateLimiting:Public:PermitLimit", "1000000");
+        builder.UseSetting("RateLimiting:Api:PermitLimit", "1000000");
+        builder.UseSetting("Cors:AllowedOrigins:0", AllowedOrigin);
 
         builder.ConfigureTestServices(services =>
         {

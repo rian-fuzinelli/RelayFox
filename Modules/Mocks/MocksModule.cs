@@ -13,6 +13,7 @@ public static class MocksModule
 
     public static IServiceCollection AddMocksModule(this IServiceCollection services)
     {
+        services.AddScoped<RelayFox.Api.Shared.Retention.IRetentionTask, RelayFox.Api.Modules.Mocks.Persistence.MocksRetentionTask>();
         services.AddMemoryCache();
         services.AddOptions<MocksOptions>().Configure<IConfiguration>((options, configuration) =>
         {

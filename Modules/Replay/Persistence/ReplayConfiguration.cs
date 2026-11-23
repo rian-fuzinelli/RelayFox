@@ -18,6 +18,7 @@ internal sealed class ReplayConfiguration : IEntityTypeConfiguration<ReplayRecor
         builder.HasKey(replay => replay.Id);
         builder.Property(replay => replay.Id).ValueGeneratedNever();
         builder.HasIndex(replay => new { replay.WorkspaceId, replay.CreatedAt, replay.Id }).IsDescending(false, true, true);
+        builder.HasIndex(replay => replay.CreatedAt);
         builder.Property(replay => replay.SourceKind).HasConversion<string>().HasMaxLength(16);
         builder.Property(replay => replay.InboxToken).HasMaxLength(64);
         builder.Property(replay => replay.Overrides).HasJsonConversion();
@@ -36,6 +37,7 @@ internal sealed class CollectionRunConfiguration : IEntityTypeConfiguration<Coll
         builder.HasKey(run => run.Id);
         builder.Property(run => run.Id).ValueGeneratedNever();
         builder.HasIndex(run => new { run.CollectionId, run.StartedAt, run.Id }).IsDescending(false, true, true);
+        builder.HasIndex(run => run.StartedAt);
         builder.Property(run => run.EnvironmentName).HasMaxLength(100);
         builder.Property(run => run.Status).HasConversion<string>().HasMaxLength(16);
         builder.HasMany(run => run.Items).WithOne().HasForeignKey(item => item.RunId).OnDelete(DeleteBehavior.Cascade);
