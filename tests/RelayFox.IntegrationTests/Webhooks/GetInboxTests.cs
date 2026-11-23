@@ -20,6 +20,7 @@ public sealed class GetInboxTests(RelayFoxApiFactory factory)
         var response = await _client.GetFromJsonAsync<GetInboxResponse>($"/api/inboxes/{inbox.Token}", TestContext.Current.CancellationToken);
 
         Assert.Equal(inbox.Token, response!.Token);
+        Assert.Equal($"{RelayFoxApiFactory.PublicBaseUrl}/in/{inbox.Token}", response.Url);
         Assert.Equal(inbox.ExpiresAt, response.ExpiresAt, TimeSpan.FromMilliseconds(1));
         Assert.False(response.IsExpired);
         Assert.Equal(2, response.EventCount);

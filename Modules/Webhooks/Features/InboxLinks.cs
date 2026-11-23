@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Npgsql;
+using RelayFox.Api.Modules.Webhooks.Features.CreateInbox;
+using RelayFox.Api.Modules.Webhooks.Options;
 using RelayFox.Api.Modules.Webhooks.Domain;
 using RelayFox.Api.Modules.Workspaces.Contracts;
 using RelayFox.Api.Shared.Persistence;
@@ -7,11 +10,11 @@ using RelayFox.Api.Shared.Results;
 
 namespace RelayFox.Api.Modules.Webhooks.Features;
 
-public sealed record InboxLinkResponse(Guid InboxId, string InboxToken, DateTimeOffset LinkedAt, DateTimeOffset ExpiresAt);
+public sealed record InboxLinkResponse(Guid InboxId, string InboxToken, string Url, DateTimeOffset LinkedAt, DateTimeOffset ExpiresAt);
 
 public sealed record InboxLinkList(IReadOnlyList<InboxLinkResponse> Items);
 
-public sealed class InboxLinksHandler(IWorkspaceAccess workspaces, RelayFoxDbContext db, TimeProvider timeProvider)
+public sealed class InboxLinksHandler(IWorkspaceAccess workspaces, RelayFoxDbContext db, TimeProvider timeProvider, IOptions<WebhookInboxOptions> options)
 {
     private const string UniqueViolation = "23505";
 
@@ -96,7 +99,8 @@ public sealed class InboxLinksHandler(IWorkspaceAccess workspaces, RelayFoxDbCon
         return inbox.IsFailure ? inbox.Error : (workspace.Value, inbox.Value);
     }
 
-    private static InboxLinkResponse ToResponse(InboxLink link, Inbox inbox) => new(inbox.Id, inbox.Token.Value, link.LinkedAt, inbox.ExpiresAt);
+    private InboxLinkResponse ToResponse(InboxLink link, Inbox inbox) =>
+        new(inbox.Id, inbox.Token.Value, InboxUrl.For(options.Value, inbox.Token), link.LinkedAt, inbox.ExpiresAt);
 }
 
 internal static class InboxLinksEndpoints

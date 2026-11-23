@@ -18,7 +18,3 @@ export function prettyBody(body: string, format: string): string {
   }
 }
 
-/** The public capture URL of an inbox, built from the page origin (the API sits behind the same host). */
-export function captureUrl(inboxToken: string): string {
-  return `${window.location.origin}/in/${inboxToken}`;
-}

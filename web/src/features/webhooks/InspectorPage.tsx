@@ -1,4 +1,4 @@
-import { useInfiniteQuery, useQueryClient, type InfiniteData } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery, useQueryClient, type InfiniteData } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { api } from "@/api/client";
@@ -9,7 +9,7 @@ import { Badge, Button, cn, EmptyState, ErrorBanner, PageHeader, Spinner } from 
 import { useWorkspace } from "@/workspaces/workspace";
 import { CopyButton } from "./CopyButton";
 import { EventDetail } from "./EventDetail";
-import { captureUrl, formatBytes, formatDate } from "./format";
+import { formatBytes, formatDate } from "./format";
 
 type EventSummary = components["schemas"]["EventSummaryResponse"];
 type EventsPage = components["schemas"]["ListEventsResponse"];
@@ -30,6 +30,13 @@ export function InspectorPage() {
   const selected = search.get("event");
   const queryClient = useQueryClient();
   const queryKey = ["webhooks", token, "events", inboxToken];
+
+  // The public capture URL comes from the API (its PublicBaseUrl), not from this page's origin:
+  // the web app may be served from a different host than the one webhooks must reach.
+  const inbox = useQuery({
+    queryKey: ["webhooks", token, "inbox", inboxToken],
+    queryFn: async () => unwrap(await api.GET("/api/inboxes/{token}", { params: { path: { token: inboxToken } } })),
+  });
 
   const events = useInfiniteQuery({
     queryKey,
@@ -68,7 +75,7 @@ export function InspectorPage() {
   });
 
   const items = events.data?.pages.flatMap((page) => page.items) ?? [];
-  const url = captureUrl(inboxToken);
+  const url = inbox.data?.url ?? "";
 
   return (
     <div className="p-8">

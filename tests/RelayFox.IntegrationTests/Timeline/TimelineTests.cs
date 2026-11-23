@@ -160,6 +160,7 @@ public sealed class TimelineTests(RelayFoxApiFactory factory, TargetServer targe
         Assert.Contains("webhooks.inbox_linked_elsewhere", await conflict.Content.ReadAsStringAsync(Ct), StringComparison.Ordinal);
         Assert.Equal(HttpStatusCode.NotFound, unknown.StatusCode);
         Assert.Equal(inbox.Token, list!.Items.Single().InboxToken);
+        Assert.Equal(inbox.Url, list.Items.Single().Url);
         Assert.Equal(HttpStatusCode.NotFound, foreignUnlink.StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, unlink.StatusCode);
         Assert.Equal([linkedEvent], webhooks.Select(e => e.Source.Id));

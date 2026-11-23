@@ -6,7 +6,7 @@ import { fieldError, messageOf, unwrap } from "@/api/errors";
 import { Badge, Button, Card, EmptyState, ErrorBanner, Field, Input, PageHeader, Spinner } from "@/ui";
 import { useWorkspace } from "@/workspaces/workspace";
 import { CopyButton } from "./CopyButton";
-import { captureUrl, formatDate } from "./format";
+import { formatDate } from "./format";
 
 export function InboxesPage() {
   const { token } = useWorkspace();
@@ -87,7 +87,7 @@ export function InboxesPage() {
       {inboxes.data && inboxes.data.length > 0 && (
         <ul className="flex flex-col gap-3" aria-label="Inboxes vinculadas">
           {inboxes.data.map((inbox) => {
-            const url = captureUrl(inbox.inboxToken);
+            const url = inbox.url;
             const expired = new Date(inbox.expiresAt).getTime() < Date.now();
             return (
               <li key={inbox.inboxId}>
