@@ -1,9 +1,12 @@
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { Gauge, KeyRound, Radio, ShieldCheck, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useSession } from "@/auth/auth";
 import { Fox } from "./Fox";
+import { Journey } from "./Journey";
 import "./landing.css";
+import "./landing.motion.css";
+import { useReveal } from "./lib/useReveal";
 import { Playground } from "./playground/Playground";
 import { Capabilities } from "./sections/Capabilities";
 import { Cases } from "./sections/Cases";
@@ -20,9 +23,38 @@ const sections = [
   { href: "#comecar", label: "Começar" },
 ];
 
+/** Marks the section currently under the nav, so the links double as a "you are here". */
+function useActiveSection() {
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") {
+      return;
+    }
+    const targets = sections
+      .map((section) => document.querySelector<HTMLElement>(section.href))
+      .filter((element): element is HTMLElement => element !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(`#${entry.target.id}`);
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
+  return active;
+}
+
 function Nav() {
   const session = useSession();
   const [open, setOpen] = useState(false);
+  const active = useActiveSection();
 
   return (
     <header className="rf-nav">
@@ -33,7 +65,12 @@ function Nav() {
         </Link>
         <nav aria-label="Seções" className={open ? "rf-nav-links rf-nav-open" : "rf-nav-links"}>
           {sections.map((section) => (
-            <a key={section.href} href={section.href} onClick={() => setOpen(false)}>
+            <a
+              key={section.href}
+              href={section.href}
+              aria-current={active === section.href ? "true" : undefined}
+              onClick={() => setOpen(false)}
+            >
               {section.label}
             </a>
           ))}
@@ -95,9 +132,11 @@ function Footer() {
 
 export function LandingPage() {
   const session = useSession();
+  const root = useRef<HTMLDivElement>(null);
+  useReveal(root);
 
   return (
-    <div className="rf-site">
+    <div className="rf-site" ref={root}>
       <a href="#playground" className="rf-skip">
         Pular para o playground
       </a>
@@ -124,10 +163,17 @@ export function LandingPage() {
               </a>
             </div>
           </div>
-          <Fox className="rf-hero-fox" />
+          <Journey />
         </section>
 
+
         <Playground />
+        <ul className="rf-trust" aria-label="Garantias rápidas">
+          <li><KeyRound className="size-4" aria-hidden /><strong>Segredos mascarados</strong><span>Headers sensíveis não vão para o histórico.</span></li>
+          <li><Radio className="size-4" aria-hidden /><strong>Ao vivo</strong><span>Eventos chegam pela SignalR, sem recarregar.</span></li>
+          <li><Gauge className="size-4" aria-hidden /><strong>Limite por IP</strong><span>Rate limit nas URLs públicas, com 429 explicado.</span></li>
+          <li><ShieldCheck className="size-4" aria-hidden /><strong>Testado de ponta a ponta</strong><span>PostgreSQL e Redis reais nos testes.</span></li>
+        </ul>
         <Capabilities />
         <Pieces />
         <Cases />

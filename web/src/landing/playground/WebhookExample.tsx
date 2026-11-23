@@ -1,3 +1,4 @@
+import { Inbox, LoaderCircle } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/api/client";
 import { messageOf, unwrap } from "@/api/errors";
@@ -135,8 +136,10 @@ export function WebhookExample({ body, onBody, sendSignal }: { body: string; onB
         <div className="rf-preview-body">
           {!inbox ? (
             <div className="rf-empty">
+              <Inbox className="rf-empty-icon" aria-hidden />
               <p>Uma URL de verdade, só sua, por uma hora. Tudo o que chegar nela aparece aqui, na hora.</p>
-              <button type="button" className="rf-button rf-button-primary" onClick={() => void create()} disabled={busy}>
+              <button type="button" className="rf-button rf-button-primary" onClick={() => void create()} disabled={busy} aria-busy={busy}>
+                {busy && <LoaderCircle className="size-4 rf-spin" aria-hidden />}
                 {busy ? "Criando a URL…" : "Criar minha URL"}
               </button>
             </div>
