@@ -11,6 +11,9 @@ RelayFox gives every integration a public URL that captures whatever hits it. Yo
 
 ---
 
+<img width="1257" height="1277" alt="image" src="https://github.com/user-attachments/assets/cc631559-e196-450f-9cf0-ae1bd235a3e8" />
+
+
 ## Contents
 
 - [Features](#features)
