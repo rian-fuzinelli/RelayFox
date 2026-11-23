@@ -14,26 +14,30 @@
   --color-border: oklch(0.91 0.006 250);
   --color-fg: oklch(0.22 0.02 255);
   --color-fg-muted: oklch(0.5 0.02 255);
-  --color-accent: oklch(0.66 0.18 45);
+  --color-accent: oklch(0.66 0.19 42);
   --color-accent-fg: oklch(0.99 0 0);
   --color-success: oklch(0.62 0.15 150);
   --color-warning: oklch(0.75 0.15 80);
   --color-danger: oklch(0.6 0.2 25);
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque Variable", "Inter", ui-sans-serif, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "IBM Plex Sans", ui-sans-serif, sans-serif;
   --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* Dark is the product's home: the same navy and fox orange as the landing page. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: oklch(0.17 0.01 255);
-    --color-surface: oklch(0.21 0.012 255);
-    --color-surface-muted: oklch(0.25 0.012 255);
-    --color-border: oklch(0.3 0.014 255);
-    --color-fg: oklch(0.94 0.005 255);
-    --color-fg-muted: oklch(0.7 0.015 255);
-    --color-accent: oklch(0.72 0.17 50);
-    --color-accent-fg: oklch(0.18 0.02 50);
+    --color-bg: #0a0f1e;
+    --color-surface: #111a2e;
+    --color-surface-muted: #172038;
+    --color-border: #22304d;
+    --color-fg: #f6f2ea;
+    --color-fg-muted: #9aa3b8;
+    --color-accent: #ff7a3d;
+    --color-accent-fg: #1b120c;
+    --color-success: #34d399;
+    --color-warning: #fbbf24;
+    --color-danger: #ff5a5f;
   }
 }
 
