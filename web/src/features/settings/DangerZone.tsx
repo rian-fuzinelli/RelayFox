@@ -19,7 +19,7 @@ export function DangerZone() {
     mutationFn: async () => unwrap(await api.DELETE("/api/workspaces/{token}", { params: { path: { token } } })),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["workspaces"] });
-      void navigate("/", { replace: true });
+      void navigate("/app", { replace: true });
     },
   });
 

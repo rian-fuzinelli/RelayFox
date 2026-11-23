@@ -19,7 +19,7 @@ export function AuthPage({ mode }: { mode: Mode }) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const text = copy[mode];
-  const destination = (location.state as { from?: string } | null)?.from ?? "/";
+  const destination = (location.state as { from?: string } | null)?.from ?? "/app";
 
   if (session) {
     return <Navigate to={destination} replace />;
