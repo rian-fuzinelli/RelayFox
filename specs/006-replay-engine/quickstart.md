@@ -4,7 +4,7 @@ Para subir a API, siga o [001](../001-webhook-inbox/quickstart.md). A variável 
 
 ```powershell
 # 1. Capturar um webhook
-$inbox = Invoke-RestMethod -Method Post http://localhost:5113/api/inboxes
+$inbox = Invoke-RestMethod -Method Post http://localhost:5113/api/inboxes -ContentType application/json -Body "{}"
 Invoke-RestMethod -Method Post "$($inbox.url)/stripe?x=1" -ContentType application/json -Body '{"type":"charge.paid"}'
 $event = (Invoke-RestMethod "http://localhost:5113/api/inboxes/$($inbox.token)/events").items[0]
 

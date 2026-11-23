@@ -20,7 +20,7 @@ CORS (`Cors:AllowedOrigins`, vazio por padrão = sem cross-origin) e rate limiti
 
 ## Fluxo manual
 ```powershell
-$inbox = Invoke-RestMethod -Method Post http://localhost:5113/api/inboxes
+$inbox = Invoke-RestMethod -Method Post http://localhost:5113/api/inboxes -ContentType application/json -Body "{}"
 Invoke-RestMethod -Method Post "http://localhost:5113/in/$($inbox.token)/stripe?x=1" -ContentType application/json -Body '{"ok":true}'
 Invoke-RestMethod "http://localhost:5113/api/inboxes/$($inbox.token)/events"
 ```
