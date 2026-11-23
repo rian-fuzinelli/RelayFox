@@ -10,6 +10,7 @@ No .NET, `:` vira `__` em variáveis de ambiente (`ConnectionStrings:Postgres` �
 |---|---|---|---|
 | `ConnectionStrings__Postgres` | sim | `Host=db;Port=5432;Database=relayfox;Username=relayfox;Password=<senha>` | Banco principal (EF Core + chaves do Data Protection). |
 | `ConnectionStrings__Redis` | recomendada | `redis:6379,password=<senha>,ssl=true` | Backplane do SignalR. Sem ela, os hubs funcionam só numa instância. |
+| `Auth__SigningKey` | sim | 32+ caracteres aleatórios | Chave HMAC dos tokens de login (JWT). Sem ela a API não sobe fora de Development. Trocar a chave invalida as sessões abertas. |
 | `Webhooks__PublicBaseUrl` | sim | `https://relayfox.example.com` | Base das URLs públicas das inboxes. |
 | `Mocks__PublicBaseUrl` | não | `https://mocks.example.com` | Base das URLs dos mocks. Usa `Webhooks__PublicBaseUrl` se ausente. |
 | `ASPNETCORE_ENVIRONMENT` | não | `Production` | Já é `Production` na imagem. |
@@ -52,7 +53,7 @@ Respondem `200 Healthy` ou `503 Unhealthy`, em texto puro, e ficam fora do OpenA
 - Stack local completa (API + `postgres:17-alpine` + `redis:7-alpine`):
 
   ```bash
-  cp .env.example .env   # ajuste POSTGRES_PASSWORD
+  cp .env.example .env   # preencha POSTGRES_PASSWORD e AUTH_SIGNING_KEY
   docker compose up --build
   curl http://localhost:8080/health/ready
   ```

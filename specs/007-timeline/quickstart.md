@@ -4,7 +4,7 @@ Para subir a API, siga o [001](../001-webhook-inbox/quickstart.md). A variável 
 
 ```powershell
 # 1. Vincular uma inbox ao workspace
-$inbox = Invoke-RestMethod -Method Post http://localhost:5113/api/inboxes
+$inbox = Invoke-RestMethod -Method Post http://localhost:5113/api/inboxes -ContentType application/json -Body "{}"
 Invoke-RestMethod -Method Put "$api/inboxes/$($inbox.token)"
 
 # 2. Gerar atividade
