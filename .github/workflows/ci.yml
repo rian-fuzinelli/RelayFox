@@ -54,3 +54,38 @@ jobs:
           tags: relayfox-api:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  web:
+    name: Web (lint, types, tests, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - run: npm ci
+
+      # The client types come from the API's OpenAPI document. If an endpoint changed without
+      # `npm run gen:api`, this fails instead of letting the web drift from the API.
+      - name: API contract is up to date
+        run: |
+          npm run gen:api
+          git diff --exit-code -- openapi src/api/schema.d.ts
+
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

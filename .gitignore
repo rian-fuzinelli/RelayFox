@@ -7,3 +7,10 @@ TestResults/
 *.suo
 *.log
 .env
+
+# web
+web/node_modules/
+web/dist/
+web/coverage/
+web/test-results/
+web/playwright-report/
