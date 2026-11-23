@@ -22,6 +22,12 @@ beforeEach(() => {
   signIn();
 });
 
+const publicUrl = `https://hooks.relayfox.test/in/${inboxToken}`;
+
+const inboxDetail = http.get(`*/api/inboxes/${inboxToken}`, () =>
+  HttpResponse.json({ token: inboxToken, url: publicUrl, createdAt: "2026-11-23T00:00:00Z", expiresAt, isExpired: false, eventCount: 1 }),
+);
+
 describe("inboxes", () => {
   it("creates an inbox, links it to the workspace and lists it", async () => {
     let linked = false;
@@ -29,7 +35,7 @@ describe("inboxes", () => {
     server.use(
       myWorkspaces,
       http.get(`*/api/workspaces/${workspaceToken}/inboxes`, () =>
-        HttpResponse.json({ items: linked ? [{ inboxId: "i1", inboxToken, linkedAt: "2026-11-23T00:00:00Z", expiresAt }] : [] }),
+        HttpResponse.json({ items: linked ? [{ inboxId: "i1", inboxToken, url: publicUrl, linkedAt: "2026-11-23T00:00:00Z", expiresAt }] : [] }),
       ),
       http.post("*/api/inboxes", async ({ request }) => {
         createBody = await request.json();
@@ -37,7 +43,7 @@ describe("inboxes", () => {
       }),
       http.put(`*/api/workspaces/${workspaceToken}/inboxes/${inboxToken}`, () => {
         linked = true;
-        return HttpResponse.json({ inboxId: "i1", inboxToken, linkedAt: "2026-11-23T00:00:00Z" });
+        return HttpResponse.json({ inboxId: "i1", inboxToken, url: publicUrl, linkedAt: "2026-11-23T00:00:00Z", expiresAt });
       }),
     );
     const { user } = renderApp(`/w/${workspaceToken}/webhooks`);
@@ -48,11 +54,12 @@ describe("inboxes", () => {
 
     const list = await screen.findByRole("list", { name: "Inboxes vinculadas" });
     expect(createBody).toEqual({ ttlMinutes: 60 });
-    expect(within(list).getByText(`${window.location.origin}/in/${inboxToken}`)).toBeInTheDocument();
+    // The URL comes from the API (its public host), not from the page origin.
+    expect(within(list).getByText(publicUrl)).toBeInTheDocument();
     expect(within(list).getByRole("link", { name: "Ver eventos" })).toHaveAttribute("href", `/w/${workspaceToken}/webhooks/inboxes/${inboxToken}`);
 
     await user.click(within(list).getByRole("button", { name: `Copiar URL de ${inboxToken}` }));
-    expect(await navigator.clipboard.readText()).toBe(`${window.location.origin}/in/${inboxToken}`);
+    expect(await navigator.clipboard.readText()).toBe(publicUrl);
   });
 
   it("unlinks an inbox", async () => {
@@ -60,7 +67,7 @@ describe("inboxes", () => {
     server.use(
       myWorkspaces,
       http.get(`*/api/workspaces/${workspaceToken}/inboxes`, () =>
-        HttpResponse.json({ items: unlinked ? [] : [{ inboxId: "i1", inboxToken, linkedAt: "2026-11-23T00:00:00Z", expiresAt }] }),
+        HttpResponse.json({ items: unlinked ? [] : [{ inboxId: "i1", inboxToken, url: publicUrl, linkedAt: "2026-11-23T00:00:00Z", expiresAt }] }),
       ),
       http.delete(`*/api/workspaces/${workspaceToken}/inboxes/${inboxToken}`, () => {
         unlinked = true;
@@ -81,6 +88,7 @@ describe("event inspector", () => {
     const cursors: (string | null)[] = [];
     server.use(
       myWorkspaces,
+      inboxDetail,
       http.get(`*/api/inboxes/${inboxToken}/events`, ({ request }) => {
         const cursor = new URL(request.url).searchParams.get("Cursor");
         cursors.push(cursor);
@@ -95,6 +103,7 @@ describe("event inspector", () => {
     expect(within(list).getByText("/stripe")).toBeInTheDocument();
     expect(hub.args).toContain(inboxToken);
     expect(screen.getByText("Ao vivo")).toBeInTheDocument();
+    expect(await screen.findAllByText(publicUrl)).not.toHaveLength(0);
 
     await user.click(screen.getByRole("button", { name: "Carregar mais" }));
     expect(await within(list).findByText("/older")).toBeInTheDocument();
@@ -115,6 +124,7 @@ describe("event inspector", () => {
     let replayBody: unknown;
     server.use(
       myWorkspaces,
+      inboxDetail,
       http.get(`*/api/inboxes/${inboxToken}/events`, () => HttpResponse.json({ items: [summary], nextCursor: null })),
       http.get(`*/api/inboxes/${inboxToken}/events/e1`, () =>
         HttpResponse.json({
