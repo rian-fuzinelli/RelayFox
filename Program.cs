@@ -17,6 +17,7 @@ using RelayFox.Api.Shared.Retention;
 using RelayFox.Api.Shared.Security;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddDatabaseUrl();
 
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();

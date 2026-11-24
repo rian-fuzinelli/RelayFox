@@ -8,7 +8,11 @@ import { defineConfig } from "vite";
 // on one origin, so no CORS setup is needed for local development.
 const api = process.env.RELAYFOX_API ?? "http://localhost:5113";
 
+// GitHub Pages serves the site under /<repo>/; the deploy workflow sets BASE_PATH accordingly.
+const base = process.env.BASE_PATH ?? "/";
+
 export default defineConfig({
+  base,
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   server: {
