@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "@/api/client";
 import { messageOf, unwrap } from "@/api/errors";
 import { useHubSubscription } from "@/realtime/hub";
+import { apiUrl } from "@/api/base";
 import { CodeEditor, CopyButton } from "../lib/parts";
 
 type DemoInbox = { token: string; url: string; expiresAt: string };
@@ -95,8 +96,8 @@ export function WebhookExample({ body, onBody, sendSignal }: { body: string; onB
     if (!target) return;
     setError(null);
     const cleanPath = `/${path.replace(/^\/+/, "")}`;
-    // Same origin as the page: the dev proxy or the reverse proxy forwards /in to the API.
-    const response = await fetch(`/in/${target.token}${cleanPath}`, {
+    // Same origin by default (dev proxy or reverse proxy); VITE_API_URL points it at a separate API.
+    const response = await fetch(apiUrl(`/in/${target.token}${cleanPath}`), {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Enviado-Por": "playground" },
       body,

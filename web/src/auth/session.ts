@@ -1,3 +1,4 @@
+import { apiUrl } from "@/api/base";
 import type { components } from "@/api/schema";
 
 export type AuthResponse = components["schemas"]["AuthResponse"];
@@ -62,7 +63,7 @@ export const sessionStore = {
       const refreshToken = readStoredRefreshToken();
       if (!refreshToken) return false;
       try {
-        const response = await fetch("/api/auth/refresh", {
+        const response = await fetch(apiUrl("/api/auth/refresh"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ refreshToken }),
@@ -86,7 +87,7 @@ export const sessionStore = {
     const refreshToken = readStoredRefreshToken();
     sessionStore.clear();
     if (refreshToken) {
-      await fetch("/api/auth/logout", {
+      await fetch(apiUrl("/api/auth/logout"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ refreshToken }),

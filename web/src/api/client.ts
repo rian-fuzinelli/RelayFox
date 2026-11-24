@@ -1,4 +1,5 @@
 import createClient from "openapi-fetch";
+import { API_BASE } from "./base";
 import { sessionStore } from "@/auth/session";
 import type { paths } from "./schema";
 
@@ -26,6 +27,6 @@ function withToken(request: Request): Request {
 }
 
 /** Typed client for the RelayFox API. Paths, params and bodies come from the generated OpenAPI schema. */
-export const api = createClient<paths>({ baseUrl: globalThis.location?.origin ?? "", fetch: authFetch });
+export const api = createClient<paths>({ baseUrl: API_BASE || (globalThis.location?.origin ?? ""), fetch: authFetch });
 
 export type Schemas = import("./schema").components["schemas"];

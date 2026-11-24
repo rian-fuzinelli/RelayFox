@@ -48,7 +48,7 @@ export function AppRoutes() {
 export function App() {
   return (
     <QueryClientProvider client={createQueryClient()}>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <SessionBoot>
           <AppRoutes />
         </SessionBoot>

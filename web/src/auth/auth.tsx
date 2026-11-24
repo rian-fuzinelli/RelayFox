@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Navigate, useLocation } from "react-router";
 import { Spinner } from "@/ui";
+import { apiUrl } from "@/api/base";
 import { sessionStore, type AuthResponse } from "./session";
 
 export function useSession() {
@@ -31,7 +32,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
 }
 
 export async function authenticate(path: "/api/auth/login" | "/api/auth/register", email: string, password: string) {
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password }),

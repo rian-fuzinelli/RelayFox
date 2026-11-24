@@ -1,5 +1,6 @@
 import { HubConnectionBuilder, LogLevel, type HubConnection } from "@microsoft/signalr";
 import { useEffect, useRef, useState } from "react";
+import { apiUrl } from "@/api/base";
 import { sessionStore } from "@/auth/session";
 
 export type HubStatus = "connecting" | "connected" | "reconnecting" | "disconnected";
@@ -26,7 +27,7 @@ export function useHubSubscription<T>(options: {
 
     let disposed = false;
     const connection: HubConnection = new HubConnectionBuilder()
-      .withUrl(hub, { accessTokenFactory: async () => sessionStore.accessToken() ?? ((await sessionStore.refresh()) ? sessionStore.accessToken() ?? "" : "") })
+      .withUrl(apiUrl(hub), { accessTokenFactory: async () => sessionStore.accessToken() ?? ((await sessionStore.refresh()) ? sessionStore.accessToken() ?? "" : "") })
       .withAutomaticReconnect()
       .configureLogging(LogLevel.Warning)
       .build();
