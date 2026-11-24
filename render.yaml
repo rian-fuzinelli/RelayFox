@@ -1,0 +1,43 @@
+# Render Blueprint: API + PostgreSQL + Key Value (Redis), all on the free plan.
+# Render → New → Blueprint → pick this repository. See docs/deploy.md ("Render").
+services:
+  - type: web
+    name: relayfox-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health/ready
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: relayfox-db
+          property: connectionString
+      - key: ConnectionStrings__Redis
+        fromService:
+          type: keyvalue
+          name: relayfox-redis
+          property: hostport
+      - key: Auth__SigningKey
+        generateValue: true
+      # Change both if Render gives the service a different URL.
+      - key: Webhooks__PublicBaseUrl
+        value: https://relayfox-api.onrender.com
+      - key: Cors__AllowedOrigins__0
+        value: https://rian-fuzinelli.github.io
+      - key: Database__MigrateOnStartup
+        value: "true"
+      # Render's proxy reaches the container from its private network.
+      - key: ForwardedHeaders__KnownNetworks__0
+        value: 10.0.0.0/8
+
+  - type: keyvalue
+    name: relayfox-redis
+    plan: free
+    ipAllowList: []
+
+databases:
+  - name: relayfox-db
+    plan: free
+    databaseName: relayfox
+    user: relayfox
