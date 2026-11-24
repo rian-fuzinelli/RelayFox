@@ -13,11 +13,11 @@ services:
         fromDatabase:
           name: relayfox-db
           property: connectionString
-      - key: ConnectionStrings__Redis
+      - key: REDIS_URL
         fromService:
           type: keyvalue
           name: relayfox-redis
-          property: hostport
+          property: connectionString
       - key: Auth__SigningKey
         generateValue: true
       # Change both if Render gives the service a different URL.

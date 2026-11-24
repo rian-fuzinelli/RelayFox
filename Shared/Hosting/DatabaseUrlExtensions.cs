@@ -5,21 +5,55 @@ namespace RelayFox.Api.Shared.Hosting;
 public static class DatabaseUrlExtensions
 {
     public const string VariableName = "DATABASE_URL";
+    public const string RedisVariableName = "REDIS_URL";
 
     /// <summary>
     /// Hosts such as Render and Heroku hand out the database as a <c>postgres://user:pass@host:port/db</c>
     /// URL, which Npgsql does not parse. When <c>DATABASE_URL</c> is set and
     /// <c>ConnectionStrings:Postgres</c> is not, this converts the URL into that connection string.
+    /// <c>REDIS_URL</c> fills <c>ConnectionStrings:Redis</c> the same way.
     /// </summary>
     public static void AddDatabaseUrl(this ConfigurationManager configuration)
     {
         var url = configuration[VariableName];
-        if (string.IsNullOrWhiteSpace(url) || !string.IsNullOrWhiteSpace(configuration.GetConnectionString("Postgres")))
+        if (!string.IsNullOrWhiteSpace(url) && string.IsNullOrWhiteSpace(configuration.GetConnectionString("Postgres")))
         {
-            return;
+            configuration["ConnectionStrings:Postgres"] = ToConnectionString(url);
         }
 
-        configuration["ConnectionStrings:Postgres"] = ToConnectionString(url);
+        var redisUrl = configuration[RedisVariableName];
+        if (!string.IsNullOrWhiteSpace(redisUrl) && string.IsNullOrWhiteSpace(configuration.GetConnectionString("Redis")))
+        {
+            configuration["ConnectionStrings:Redis"] = ToRedisConfiguration(redisUrl);
+        }
+    }
+
+    /// <summary>Converts <c>redis://[user:pass@]host:port</c> (or <c>rediss://</c> for TLS) into StackExchange.Redis syntax.</summary>
+    public static string ToRedisConfiguration(string redisUrl)
+    {
+        var uri = new Uri(redisUrl);
+        if (uri.Scheme is not ("redis" or "rediss"))
+        {
+            throw new FormatException($"{RedisVariableName} must use the redis:// or rediss:// scheme.");
+        }
+
+        var parts = new List<string> { $"{uri.Host}:{(uri.Port > 0 ? uri.Port : 6379)}" };
+        if (!string.IsNullOrEmpty(uri.UserInfo))
+        {
+            var credentials = uri.UserInfo.Split(':', 2);
+            if (credentials.Length == 2)
+            {
+                if (credentials[0].Length > 0) parts.Add($"user={Uri.UnescapeDataString(credentials[0])}");
+                parts.Add($"password={Uri.UnescapeDataString(credentials[1])}");
+            }
+            else
+            {
+                parts.Add($"password={Uri.UnescapeDataString(credentials[0])}");
+            }
+        }
+
+        if (uri.Scheme == "rediss") parts.Add("ssl=true");
+        return string.Join(',', parts);
     }
 
     public static string ToConnectionString(string databaseUrl)

@@ -55,4 +55,13 @@ public sealed class DatabaseUrlExtensionsTests
 
         Assert.Contains("Host=host", configuration.GetConnectionString("Postgres"));
     }
+
+    [Theory]
+    [InlineData("redis://red-abc:6379", "red-abc:6379")]
+    [InlineData("redis://default:s%40cret@red-abc:6380", "red-abc:6380,user=default,password=s@cret")]
+    [InlineData("rediss://:pw@host:6379", "host:6379,password=pw,ssl=true")]
+    public void Converts_a_redis_url(string url, string expected)
+    {
+        Assert.Equal(expected, DatabaseUrlExtensions.ToRedisConfiguration(url));
+    }
 }
