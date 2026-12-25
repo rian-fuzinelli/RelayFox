@@ -24,7 +24,7 @@ services:
       - key: Webhooks__PublicBaseUrl
         value: https://relayfox-api.onrender.com
       - key: Cors__AllowedOrigins__0
-        value: https://rian-fuzinelli.github.io
+        value: https://rianfuzinelli.github.io
       - key: Database__MigrateOnStartup
         value: "true"
       # Render's proxy reaches the container from its private network.
