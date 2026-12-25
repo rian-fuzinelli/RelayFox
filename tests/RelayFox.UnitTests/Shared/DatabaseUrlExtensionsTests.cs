@@ -27,6 +27,26 @@ public sealed class DatabaseUrlExtensionsTests
         Assert.Equal(5432, result.Port);
     }
 
+    [Theory]
+    [InlineData("sslmode=require", SslMode.Require, ChannelBinding.Prefer)]
+    [InlineData("sslmode=verify-full", SslMode.VerifyFull, ChannelBinding.Prefer)]
+    [InlineData("sslmode=require&channel_binding=require", SslMode.Require, ChannelBinding.Require)]
+    [InlineData("", SslMode.Prefer, ChannelBinding.Prefer)]
+    public void Keeps_the_security_options_of_the_url(string query, SslMode sslMode, ChannelBinding channelBinding)
+    {
+        var result = new NpgsqlConnectionStringBuilder(
+            DatabaseUrlExtensions.ToConnectionString($"postgresql://u:p@host/db?{query}"));
+
+        Assert.Equal(sslMode, result.SslMode);
+        Assert.Equal(channelBinding, result.ChannelBinding);
+    }
+
+    [Fact]
+    public void Rejects_an_unknown_ssl_mode()
+    {
+        Assert.Throws<FormatException>(() => DatabaseUrlExtensions.ToConnectionString("postgres://u:p@host/db?sslmode=maybe"));
+    }
+
     [Fact]
     public void Rejects_other_schemes()
     {

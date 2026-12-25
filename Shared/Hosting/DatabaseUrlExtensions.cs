@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.WebUtilities;
 using Npgsql;
 
 namespace RelayFox.Api.Shared.Hosting;
@@ -64,6 +65,7 @@ public static class DatabaseUrlExtensions
             throw new FormatException($"{VariableName} must use the postgres:// or postgresql:// scheme.");
         }
 
+        var query = QueryHelpers.ParseQuery(uri.Query);
         var credentials = uri.UserInfo.Split(':', 2);
         var builder = new NpgsqlConnectionStringBuilder
         {
@@ -72,9 +74,20 @@ public static class DatabaseUrlExtensions
             Database = Uri.UnescapeDataString(uri.AbsolutePath.TrimStart('/')),
             Username = Uri.UnescapeDataString(credentials[0]),
             Password = credentials.Length > 1 ? Uri.UnescapeDataString(credentials[1]) : null,
-            SslMode = SslMode.Prefer,
+            SslMode = ParseOption(query.GetValueOrDefault("sslmode"), SslMode.Prefer),
+            ChannelBinding = ParseOption(query.GetValueOrDefault("channel_binding"), ChannelBinding.Prefer),
         };
 
         return builder.ConnectionString;
+    }
+
+    private static TOption ParseOption<TOption>(string? value, TOption fallback) where TOption : struct, Enum
+    {
+        if (string.IsNullOrEmpty(value)) return fallback;
+
+        // libpq writes "verify-full" where Npgsql has VerifyFull.
+        return Enum.TryParse<TOption>(value.Replace("-", ""), ignoreCase: true, out var option)
+            ? option
+            : throw new FormatException($"{VariableName} has an unsupported {typeof(TOption).Name} value.");
     }
 }
