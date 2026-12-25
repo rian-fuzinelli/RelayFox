@@ -52,5 +52,10 @@
     "typescript-eslint": "8.33.1",
     "vite": "6.4.6",
     "vitest": "4.1.12"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.10"
+    }
   }
 }
