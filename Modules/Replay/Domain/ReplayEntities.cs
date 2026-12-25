@@ -57,22 +57,22 @@ public sealed class ReplayRecord
 
     public static ReplayRecord Record(
         Guid workspaceId, ReplaySourceKind kind, Guid sourceId, string? inboxToken, ReplayOverrides overrides, string? environment, DispatchedExecution execution, DateTimeOffset now) => new()
-    {
-        Id = Guid.CreateVersion7(now),
-        WorkspaceId = workspaceId,
-        SourceKind = kind,
-        SourceId = sourceId,
-        InboxToken = inboxToken,
-        Overrides = OverridesSummary.From(overrides),
-        EnvironmentName = environment,
-        ExecutionId = execution.ExecutionId,
-        Method = execution.Method,
-        Url = execution.Url,
-        Outcome = execution.Outcome,
-        StatusCode = execution.StatusCode,
-        DurationMs = execution.DurationMs,
-        CreatedAt = now,
-    };
+        {
+            Id = Guid.CreateVersion7(now),
+            WorkspaceId = workspaceId,
+            SourceKind = kind,
+            SourceId = sourceId,
+            InboxToken = inboxToken,
+            Overrides = OverridesSummary.From(overrides),
+            EnvironmentName = environment,
+            ExecutionId = execution.ExecutionId,
+            Method = execution.Method,
+            Url = execution.Url,
+            Outcome = execution.Outcome,
+            StatusCode = execution.StatusCode,
+            DurationMs = execution.DurationMs,
+            CreatedAt = now,
+        };
 }
 
 public enum RunStatus

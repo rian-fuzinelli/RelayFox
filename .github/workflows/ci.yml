@@ -28,6 +28,9 @@ jobs:
       - name: Restore
         run: dotnet restore RelayFox.API.slnx
 
+      - name: Format check
+        run: dotnet format RelayFox.API.slnx --verify-no-changes --no-restore
+
       - name: Build
         run: dotnet build RelayFox.API.slnx --configuration Release --no-restore
 
