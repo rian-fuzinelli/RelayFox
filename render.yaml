@@ -1,5 +1,4 @@
-# Render Blueprint: API + Key Value (Redis) on the free plan. PostgreSQL is external, because the free
-# Render database expires after 30 days.
+# Render Blueprint: API + PostgreSQL + Key Value (Redis), all on the free plan.
 # Render → New → Blueprint → pick this repository. See docs/deploy.md ("Render").
 services:
   - type: web
@@ -10,9 +9,10 @@ services:
     healthCheckPath: /health/ready
     autoDeploy: true
     envVars:
-      # Set in the dashboard: the value contains the database password.
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: relayfox-db
+          property: connectionString
       - key: REDIS_URL
         fromService:
           type: keyvalue
@@ -35,3 +35,9 @@ services:
     name: relayfox-redis
     plan: free
     ipAllowList: []
+
+databases:
+  - name: relayfox-db
+    plan: free
+    databaseName: relayfox
+    user: relayfox
