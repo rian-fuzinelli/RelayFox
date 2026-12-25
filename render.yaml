@@ -41,3 +41,5 @@ databases:
     plan: free
     databaseName: relayfox
     user: relayfox
+    # Only the API reaches it, through the private network.
+    ipAllowList: []
