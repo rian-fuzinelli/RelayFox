@@ -6,6 +6,7 @@ namespace RelayFox.Api.Modules.Requests.Outbound;
 public sealed class DestinationPolicy
 {
     private static readonly IPNetwork Nat64 = IPNetwork.Parse("64:ff9b::/96");
+    private static readonly IPNetwork SixToFour = IPNetwork.Parse("2002::/16");
 
     private static readonly IPNetwork[] BlockedNetworks =
     [
@@ -62,6 +63,11 @@ public sealed class DestinationPolicy
         if (Nat64.Contains(address))
         {
             yield return new IPAddress(address.GetAddressBytes()[^4..]);
+        }
+
+        if (SixToFour.Contains(address))
+        {
+            yield return new IPAddress(address.GetAddressBytes()[2..6]);
         }
     }
 }

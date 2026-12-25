@@ -115,6 +115,45 @@ public sealed class ExecuteRequestFailureTests(RelayFoxApiFactory factory, Targe
     }
 
     [Fact]
+    public async Task Redirect_to_another_origin_drops_credentials()
+    {
+        await using var other = new TargetServer();
+        await other.InitializeAsync();
+        var workspace = await _client.CreateWorkspaceAsync();
+
+        var echoed = await RedirectWithCredentialsAsync(workspace.Token, other.Url("/echo"));
+
+        Assert.DoesNotContain("Authorization", echoed.Headers.Keys, StringComparer.OrdinalIgnoreCase);
+        Assert.DoesNotContain("X-Api-Key", echoed.Headers.Keys, StringComparer.OrdinalIgnoreCase);
+        Assert.Contains("X-Trace", echoed.Headers.Keys, StringComparer.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task Redirect_within_the_same_origin_keeps_credentials()
+    {
+        var workspace = await _client.CreateWorkspaceAsync();
+
+        var echoed = await RedirectWithCredentialsAsync(workspace.Token, target.Url("/echo"));
+
+        Assert.Contains("Authorization", echoed.Headers.Keys, StringComparer.OrdinalIgnoreCase);
+        Assert.Contains("X-Api-Key", echoed.Headers.Keys, StringComparer.OrdinalIgnoreCase);
+    }
+
+    [Theory]
+    [InlineData("/corrupt-gzip")]
+    [InlineData("/cut-off")]
+    public async Task Unreadable_response_body_is_recorded_as_a_network_failure(string path)
+    {
+        var workspace = await _client.CreateWorkspaceAsync();
+
+        var execution = await _client.ExecuteAsync(workspace.Token, ApiClientExtensions.Get(target.Url(path)));
+
+        Assert.Equal("network", execution.Outcome);
+        Assert.NotNull(execution.ErrorMessage);
+        Assert.Null(execution.Response);
+    }
+
+    [Fact]
     public async Task Too_many_redirects_fail()
     {
         var workspace = await _client.CreateWorkspaceAsync();
@@ -123,6 +162,23 @@ public sealed class ExecuteRequestFailureTests(RelayFoxApiFactory factory, Targe
 
         Assert.Equal("too_many_redirects", execution.Outcome);
         Assert.Equal(5, execution.Redirects.Count);
+    }
+
+    private async Task<EchoResponse> RedirectWithCredentialsAsync(string workspaceToken, string destination)
+    {
+        var definition = ApiClientExtensions.Get(target.Url($"/redirect?to={Uri.EscapeDataString(destination)}")) with
+        {
+            Headers = new Dictionary<string, string[]>
+            {
+                ["Authorization"] = ["Bearer secret"],
+                ["X-Api-Key"] = ["secret"],
+                ["X-Trace"] = ["kept"],
+            },
+        };
+
+        var execution = await _client.ExecuteAsync(workspaceToken, definition);
+
+        return System.Text.Json.JsonSerializer.Deserialize<EchoResponse>(execution.Response!.Body!, System.Text.Json.JsonSerializerOptions.Web)!;
     }
 
     private static int FreeLoopbackPort()

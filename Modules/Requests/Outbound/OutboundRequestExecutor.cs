@@ -23,7 +23,10 @@ public sealed partial class OutboundRequestExecutor(
 {
     public const string ClientName = "RelayFox.Outbound";
 
-    private static readonly string[] CredentialHeaders = ["Authorization", "Cookie", "Proxy-Authorization"];
+    /// <summary>Never sent to another origin: the well-known credentials plus the configured sensitive headers.</summary>
+    private readonly HashSet<string> _credentialHeaders =
+        new(options.Value.SensitiveHeaders.Concat(["Authorization", "Cookie", "Proxy-Authorization"]), StringComparer.OrdinalIgnoreCase);
+
     private static readonly int[] RedirectStatuses = [301, 302, 303, 307, 308];
 
     public async Task<OutboundResult> ExecuteAsync(HttpRequestSpec spec, CancellationToken clientToken)
@@ -85,10 +88,10 @@ public sealed partial class OutboundRequestExecutor(
                     body = [];
                 }
 
-                if (!string.Equals(next.Host, uri.Host, StringComparison.OrdinalIgnoreCase))
+                if (!IsSameOrigin(uri, next))
                 {
                     headers = headers
-                        .Where(pair => !CredentialHeaders.Contains(pair.Key, StringComparer.OrdinalIgnoreCase))
+                        .Where(pair => !_credentialHeaders.Contains(pair.Key))
                         .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.OrdinalIgnoreCase);
                 }
 
@@ -103,7 +106,16 @@ public sealed partial class OutboundRequestExecutor(
         {
             return Failed(Classify(exception), exception.GetBaseException().Message, redirects);
         }
+        catch (Exception exception) when (exception is IOException or InvalidDataException)
+        {
+            // The connection dropped halfway through the body, or the body does not match its Content-Encoding.
+            return Failed(ExecutionOutcome.Network, $"The response body could not be read: {exception.GetBaseException().Message}", redirects);
+        }
     }
+
+    /// <summary>Scheme, host and port: a redirect from https to http, or to another port, must not carry credentials.</summary>
+    private static bool IsSameOrigin(Uri current, Uri next) =>
+        Uri.Compare(current, next, UriComponents.SchemeAndServer, UriFormat.Unescaped, StringComparison.OrdinalIgnoreCase) == 0;
 
     private static HttpRequestMessage BuildMessage(HttpMethod method, Uri uri, Dictionary<string, string[]> headers, byte[] body, string? contentType)
     {

@@ -204,7 +204,7 @@ Errors are returned as `application/problem+json`. Validation errors list the fi
 - **No secrets in the repository.** Development credentials come from `dotnet user-secrets`. Production values come from environment variables or your platform's secret store.
 - **Secrets at rest.** Secret variables are encrypted with ASP.NET Core Data Protection (the key ring is stored in PostgreSQL) and masked in responses, previews and history.
 - **Sensitive headers.** In the Request Studio, `Authorization`, `Cookie`, `Proxy-Authorization`, `X-Api-Key` and any configured extras are masked before executions are stored.
-- **Outbound requests.** They run through a guarded client with timeouts, response size caps, redirect limits and a network allowlist, to reduce SSRF exposure.
+- **Outbound requests.** They run through a guarded client with timeouts, response size caps, redirect limits and a network allowlist, to reduce SSRF exposure. A redirect to another origin (scheme, host or port) never carries the credentials or the configured sensitive headers.
 - **Abuse limits.** Per-IP rate limiting on the public endpoints and on the API returns `429` with a ProblemDetails body.
 - **CORS** is closed by default and opened only to the configured origins.
 
@@ -226,7 +226,7 @@ npm run build
 
 GitHub Actions runs on every pull request and on `main`:
 
-- **Build & test:** the .NET build and the full test suite, with Testcontainers.
+- **Build & test:** the formatting check, the .NET build and the full test suite, with Testcontainers.
 - **Docker image:** builds the production image without pushing it.
 - **Web:** checks that the generated API client matches the OpenAPI document, then runs lint, typecheck, tests and the build.
 

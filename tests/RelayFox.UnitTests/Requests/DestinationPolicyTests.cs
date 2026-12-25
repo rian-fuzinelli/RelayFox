@@ -42,6 +42,7 @@ public sealed class DestinationPolicyTests
     [InlineData("::ffff:169.254.169.254")]
     [InlineData("64:ff9b::a00:1")]
     [InlineData("::10.0.0.1")]
+    [InlineData("2002:a00:1::1")]
     public void Internal_addresses_are_blocked(string address)
     {
         Assert.False(Policy().IsAllowed(IPAddress.Parse(address)));

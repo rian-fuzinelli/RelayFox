@@ -96,6 +96,20 @@ public sealed class TargetServer : IAsyncLifetime
         app.MapGet("/bytes/{count:int}", (int count) =>
             Results.Bytes(Enumerable.Repeat((byte)'a', count).ToArray(), "application/octet-stream"));
 
+        app.MapGet("/corrupt-gzip", (HttpContext context) =>
+        {
+            context.Response.Headers.ContentEncoding = "gzip";
+            return context.Response.WriteAsync("this is not gzip");
+        });
+
+        app.MapGet("/cut-off", async (HttpContext context) =>
+        {
+            context.Response.ContentLength = 1_000;
+            await context.Response.WriteAsync("partial");
+            await context.Response.Body.FlushAsync();
+            context.Abort();
+        });
+
         app.MapGet("/gzip", async (HttpContext context) =>
         {
             using var compressed = new MemoryStream();
