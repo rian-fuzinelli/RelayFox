@@ -276,4 +276,4 @@ A separate, manually triggered workflow publishes the image to GitHub Container 
 
 ## License
 
-No license has been chosen yet. Until a `LICENSE` file is added, all rights are reserved by the author.
+[MIT](LICENSE)
