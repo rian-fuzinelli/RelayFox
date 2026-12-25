@@ -4,7 +4,7 @@
 
 RelayFox gives every integration a public URL that captures whatever hits it. You can also build and send requests, mock APIs that don't exist yet and replay past traffic against your own machine. A real-time timeline ties it all together, and secrets stay out of the history.
 
-[![CI](https://github.com/rian-fuzinelli/RelayFox/actions/workflows/ci.yml/badge.svg)](https://github.com/rian-fuzinelli/RelayFox/actions/workflows/ci.yml)
+[![CI](https://github.com/rianfuzinelli/RelayFox/actions/workflows/ci.yml/badge.svg)](https://github.com/rianfuzinelli/RelayFox/actions/workflows/ci.yml)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB)
 ![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-4169E1)
@@ -92,7 +92,7 @@ The fastest way to run the full stack (API, PostgreSQL and Redis) is Docker Comp
 **Prerequisites:** Docker with Compose v2, and Node.js 22+ for the web app.
 
 ```bash
-git clone https://github.com/rian-fuzinelli/RelayFox.git
+git clone https://github.com/rianfuzinelli/RelayFox.git
 cd RelayFox
 
 cp .env.example .env
